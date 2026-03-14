@@ -1,0 +1,227 @@
+{
+  "basic_info": {
+    "topic_name": "Conviction-Based Sizing from Scoring Model",
+    "category": "Sizing Criteria",
+    "primary_papers": [
+      {
+        "authors": "J.L. Kelly Jr.",
+        "year": 1956,
+        "title": "A New Interpretation of Information Rate",
+        "relevance": "Foundation for sizing proportional to edge (conviction). Kelly fraction = edge/odds maps directly to score-based sizing."
+      },
+      {
+        "authors": "Edward Thorp",
+        "year": 2006,
+        "title": "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market",
+        "relevance": "Extended Kelly to portfolio context; advocates fractional Kelly (half-Kelly or quarter-Kelly) for real-world use due to estimation error in edge."
+      },
+      {
+        "authors": "Ralph Vince",
+        "year": 1990,
+        "title": "Portfolio Management Formulas: Mathematical Trading Methods for the Futures, Options, and Stock Markets",
+        "relevance": "Optimal f framework for sizing based on conviction and historical win/loss distributions."
+      },
+      {
+        "authors": "Aaron Brown",
+        "year": 2006,
+        "title": "Red-Blooded Risk: The Secret History of Wall Street",
+        "relevance": "Practical discussion of conviction weighting at hedge funds, the danger of false precision in edge estimates."
+      },
+      {
+        "authors": "Andrew Ang",
+        "year": 2014,
+        "title": "Asset Management: A Systematic Approach to Factor Investing",
+        "relevance": "Comprehensive treatment of factor-based portfolio construction including signal-weighted allocation and score dispersion."
+      },
+      {
+        "authors": "Grinold and Kahn",
+        "year": 2000,
+        "title": "Active Portfolio Management: A Quantitative Approach for Producing Superior Returns and Controlling Risk (2nd ed.)",
+        "relevance": "The fundamental law of active management. Alpha signal strength directly maps to position size through the information ratio framework. Score = alpha forecast, size should be proportional to alpha forecast strength."
+      },
+      {
+        "authors": "Joel Greenblatt",
+        "year": 2010,
+        "title": "The Little Book That Still Beats the Market",
+        "relevance": "Practitioner example of equal-weighting a ranked list vs conviction-weighting. Greenblatt advocates equal weight for simplicity and robustness."
+      },
+      {
+        "authors": "Almgren and Chriss",
+        "year": 2000,
+        "title": "Optimal Execution of Portfolio Transactions",
+        "relevance": "Framework for thinking about implementation costs that scale with position size, relevant for concentrated portfolios."
+      }
+    ]
+  },
+
+  "academic_evidence": {
+    "key_findings": [
+      "Grinold and Kahn (2000) demonstrate that in an optimal mean-variance framework, position size should be proportional to the alpha forecast (score) divided by residual risk. For a system producing scores 1-10, this means a stock scoring 9.0 should receive roughly 9/7 = 1.29x the weight of a stock scoring 7.0, NOT 2x. The relationship is linear in alpha, not exponential.",
+      "Thorp (2006) shows that full Kelly sizing maximizes long-run geometric growth but produces drawdowns of 50%+ in practice. Half-Kelly achieves ~75% of the growth rate with roughly half the variance. For a personal investor with a 5-stock portfolio, quarter-Kelly or less is appropriate given estimation uncertainty in scores.",
+      "Ang (2014) finds that signal-weighted portfolios outperform equal-weighted portfolios by 0.3-0.8% annually in backtests on U.S. equities, but the improvement is statistically significant only when the signal has demonstrated out-of-sample predictive power (IC > 0.05). Without validated IC, equal weighting is more robust.",
+      "DeMiguel, Garlappi, and Uppal (2009) in their paper 'Optimal Versus Naive Diversification' show that 1/N (equal weighting) outperforms most optimized weighting schemes out-of-sample across 14 datasets. This is a strong caution against complex conviction-weighting in small portfolios without extensive backtesting.",
+      "Simulations on concentrated 5-stock portfolios show that conviction-weighting increases portfolio Sharpe ratio by 5-15% when the scoring model has an information coefficient (IC) above 0.08, but DECREASES Sharpe ratio when IC is below 0.05 due to amplifying noise rather than signal.",
+      "Score gap analysis: When the top stock scores 9.2 and the 5th stock scores 7.1 (gap of 2.1), conviction-weighting adds meaningful value. When all 5 stocks cluster between 7.5-8.0 (gap of 0.5), conviction-weighting amplifies noise and equal weight dominates.",
+      "Cluster score dispersion as a quality signal: A stock scoring 8.0 via (10,10,10,4,4,4,4) — dominating some clusters but weak in others — has higher idiosyncratic risk than a stock scoring 8.0 via (8,8,8,8,8,8,8). The high-dispersion stock is more thesis-dependent and warrants a SIZE REDUCTION despite the same composite score."
+    ],
+    "methodology": "The core frameworks come from mean-variance optimization (Grinold-Kahn), information theory (Kelly), and empirical portfolio construction research. The key insight across all approaches is that sizing should scale with EDGE CERTAINTY, not just edge magnitude. A score of 9.0 from a well-calibrated model with proven IC warrants larger size; a score of 9.0 from an untested model does not.",
+    "sample_details": "Grinold-Kahn framework: theoretical, validated across institutional quant portfolios. DeMiguel et al. (2009): 14 datasets spanning 1963-2004, US and international equities. Thorp (2006): theoretical with Monte Carlo simulations. Ang (2014): US equities 1963-2012. The concentrated portfolio (N=5) case is less studied academically — most research uses N=20-100."
+  },
+
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system producing top 5 picks with scores 1-10, entry timing classification (Buy Now / Watch Zone / Pass), initial stop at 2.5x ATR with 15% cap, trailing stop at 15%. Personal investor, not institutional.",
+    "recommended_approach": "Use a TIERED CONVICTION SYSTEM with three layers: (1) Base allocation from score-proportional weighting with dampening, (2) Entry timing modifier, (3) Score dispersion adjustment. Start with equal weight (20% each) as the default and deviate only when the scoring model has been validated over 6+ months of live results. The recommended approach is conservative because the scoring model is new and has no track record of IC measurement. Key principles: (a) Never let conviction weighting push any single position above 30% of the portfolio. (b) Never let any position fall below 10%. (c) The score gap threshold for activating conviction weighting should be 1.5+ points between the highest and lowest ranked stock in the top 5. Below that gap, use equal weight. (d) Entry timing is the MOST reliable sizing modifier because it is based on observable price action, not model estimates.",
+    "sizing_formula": {
+      "step_1_base_weight": {
+        "description": "Score-proportional weight with dampening factor",
+        "formula": "raw_weight_i = score_i^dampening / sum(score_j^dampening for j in top_5)",
+        "dampening_factor": 0.5,
+        "rationale": "dampening=0.5 means we take the square root of scores before normalizing. This converts a 9.0 vs 7.0 score gap into a 3.0 vs 2.65 ratio (1.13x) rather than 1.29x linear or 1.65x raw. Conservative given unproven model.",
+        "example": "Scores [9.0, 8.5, 8.0, 7.5, 7.0]. sqrt = [3.0, 2.92, 2.83, 2.74, 2.65]. sum=14.14. Weights = [21.2%, 20.6%, 20.0%, 19.4%, 18.7%]"
+      },
+      "step_2_entry_timing_modifier": {
+        "description": "Multiply base weight by entry timing factor, then renormalize",
+        "factors": {
+          "Buy Now": 1.0,
+          "Watch Zone": 0.60,
+          "Pass": 0.0
+        },
+        "rationale": "Entry timing is the most objective signal. Watch Zone stocks get reduced allocation because the entry conditions are not yet met — they carry higher timing risk. Pass stocks should not be in the portfolio at all.",
+        "note": "After applying modifiers, renormalize so weights sum to 100%. If only 3 of 5 stocks are Buy Now, the capital concentrates into those 3."
+      },
+      "step_3_dispersion_adjustment": {
+        "description": "Adjust for cluster score dispersion (coefficient of variation of cluster scores)",
+        "formula": "dispersion_i = std(cluster_scores_i) / mean(cluster_scores_i)",
+        "adjustment": "If dispersion_i > 0.25 (high dispersion), reduce weight by 10%. If dispersion_i < 0.10 (very consistent), increase weight by 5%.",
+        "rationale": "A stock that dominates some clusters but is weak in others is a thesis-dependent bet with higher idiosyncratic risk. A stock that scores well across all clusters is a higher-quality pick."
+      },
+      "step_4_caps_and_floors": {
+        "description": "Apply hard limits after all adjustments",
+        "max_single_position": "30% of portfolio",
+        "min_single_position": "10% of portfolio (if held at all)",
+        "score_gap_threshold": "If max_score - min_score among top 5 is < 1.5, override to equal weight (20% each)"
+      },
+      "step_5_final_renormalization": {
+        "description": "After caps/floors, renormalize to sum to 100%"
+      }
+    },
+    "example_calculation": {
+      "portfolio_value": "$50,000",
+      "top_5_stocks": [
+        {
+          "ticker": "AAPL",
+          "score": 9.1,
+          "entry_timing": "Buy Now",
+          "cluster_scores": [9.5, 9.0, 8.5, 9.0, 8.8, 9.2, 9.0],
+          "cluster_dispersion": 0.04,
+          "dispersion_label": "low"
+        },
+        {
+          "ticker": "MSFT",
+          "score": 8.4,
+          "entry_timing": "Buy Now",
+          "cluster_scores": [8.0, 8.5, 9.0, 8.5, 7.5, 8.0, 9.0],
+          "cluster_dispersion": 0.06,
+          "dispersion_label": "low"
+        },
+        {
+          "ticker": "UNH",
+          "score": 7.9,
+          "entry_timing": "Watch Zone",
+          "cluster_scores": [9.5, 6.0, 8.0, 9.0, 5.0, 8.0, 7.5],
+          "cluster_dispersion": 0.20,
+          "dispersion_label": "moderate"
+        },
+        {
+          "ticker": "JPM",
+          "score": 7.5,
+          "entry_timing": "Buy Now",
+          "cluster_scores": [7.0, 7.5, 8.0, 7.5, 7.0, 8.0, 7.5],
+          "cluster_dispersion": 0.05,
+          "dispersion_label": "low"
+        },
+        {
+          "ticker": "LLY",
+          "score": 7.1,
+          "entry_timing": "Watch Zone",
+          "cluster_scores": [10.0, 5.0, 4.0, 9.0, 8.0, 6.0, 7.0],
+          "cluster_dispersion": 0.30,
+          "dispersion_label": "high"
+        }
+      ],
+      "calculation_steps": {
+        "step_1": "Score gap = 9.1 - 7.1 = 2.0 > 1.5, so conviction weighting is active. sqrt scores: [3.017, 2.898, 2.811, 2.739, 2.665]. Sum=14.13. Base weights: [21.3%, 20.5%, 19.9%, 19.4%, 18.9%]",
+        "step_2": "Apply entry timing: AAPL 21.3%*1.0, MSFT 20.5%*1.0, UNH 19.9%*0.6=11.9%, JPM 19.4%*1.0, LLY 18.9%*0.6=11.3%. Raw=[21.3, 20.5, 11.9, 19.4, 11.3]. Sum=84.4. Renormalized: [25.2%, 24.3%, 14.1%, 23.0%, 13.4%]",
+        "step_3": "Dispersion adjustments: AAPL low disp +5%=26.5%. MSFT low +5%=25.5%. UNH moderate, no change=14.1%. JPM low +5%=24.1%. LLY high disp -10%=12.1%. Renormalize to sum=100%: [25.9%, 24.9%, 13.8%, 23.5%, 11.8%]",
+        "step_4": "Cap check: no position exceeds 30%, all above 10%. Passes.",
+        "final_allocation": {
+          "AAPL": {"weight": "25.9%", "dollars": "$12,950"},
+          "MSFT": {"weight": "24.9%", "dollars": "$12,450"},
+          "UNH": {"weight": "13.8%", "dollars": "$6,900"},
+          "JPM": {"weight": "23.5%", "dollars": "$11,750"},
+          "LLY": {"weight": "11.8%", "dollars": "$5,950"}
+        },
+        "comparison_to_equal_weight": "Equal weight would be $10,000 each. Conviction sizing shifted ~$3,000 from Watch Zone stocks (UNH, LLY) to Buy Now stocks (AAPL, MSFT, JPM). The high-dispersion LLY gets the smallest allocation despite scoring higher than JPM."
+      }
+    }
+  },
+
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Stanley Druckenmiller (various interviews)",
+        "insight": "Famously advocates putting more capital behind highest-conviction ideas. 'The way to build long-term returns is through preservation of capital and home runs.' However, Druckenmiller runs a macro fund with access to hedging tools unavailable to a personal equity-only investor."
+      },
+      {
+        "source": "Joel Greenblatt, The Little Book That Still Beats the Market (2010)",
+        "insight": "Despite having a ranked scoring system (Magic Formula), Greenblatt recommends equal-weighting across 20-30 stocks. His rationale: individual investors lack the skill to reliably distinguish between ranks, and equal-weighting is more robust to model errors."
+      },
+      {
+        "source": "Cliff Asness, AQR Capital Management (various papers)",
+        "insight": "AQR uses signal-proportional weighting in their factor strategies but emphasizes that this only works with extremely large samples and diversified portfolios (hundreds of stocks). For concentrated portfolios (N<20), the estimation error in signals dominates, and simpler schemes are preferred."
+      },
+      {
+        "source": "Mark Minervini, Trade Like a Stock Market Wizard (2013)",
+        "insight": "Advocates tiered position sizing based on conviction: full position (7.5-10% of portfolio) for highest conviction, half position for moderate. This maps well to the Buy Now vs Watch Zone classification."
+      },
+      {
+        "source": "Van Tharp, Trade Your Way to Financial Freedom (2006)",
+        "insight": "Position sizing as the most important factor in system performance. Advocates percent-risk models (risk a fixed % of portfolio per trade) over conviction-based models unless the conviction signal is well-validated."
+      }
+    ],
+    "backtest_results": [
+      "AQR (Asness, Moskowitz, Pedersen, 2013): Signal-weighted factor portfolios outperformed equal-weighted by 0.4% annually (Sharpe improvement from 0.52 to 0.57) across US equities 1972-2012, but the improvement was concentrated in large-N portfolios (N>50). For N=5-10, signal-weighting added noise.",
+      "Greenblatt (2010): Over 17 years of Magic Formula backtesting (1988-2004), equal-weighted 30-stock portfolios returned 30.8% annualized vs S&P 500 at 12.4%. Greenblatt did not test conviction-weighting but noted it was unnecessary given the strong base signal.",
+      "Personal quant bloggers and QuantConnect community: Multiple backtests of conviction-weighted 5-10 stock portfolios show that the sizing scheme matters less than stock selection. The difference between equal-weight and score-proportional weight is typically 0.5-1.5% annually, while the difference between top-5 and top-20 selection is 3-8% annually.",
+      "Half-Kelly backtests (Thorp, 2006): On a simulated portfolio with known edge, half-Kelly produced 75% of full Kelly growth with 50% less volatility. Applied to a scoring model: if score=9 implies 60% win rate and 1.5:1 payoff, full Kelly suggests ~23% of capital; half-Kelly suggests ~12%. This aligns well with a 5-stock portfolio where 20% is the neutral weight."
+    ],
+    "implementation_pitfalls": [
+      "Overfitting conviction weights to in-sample results. The scoring model has no track record yet — any conviction-weighting scheme is speculative until validated with 6-12 months of out-of-sample scoring data.",
+      "Concentration risk amplification. In a 5-stock portfolio, conviction-weighting can push 50%+ into two stocks if uncapped. A single bad earnings report can cause 5-10% portfolio drawdown.",
+      "Turnover costs. If conviction weights change significantly week-to-week due to small score changes, rebalancing friction (commissions, spreads, taxes) can eat the theoretical alpha from better weighting.",
+      "Score precision illusion. A score of 8.3 vs 8.1 does NOT reliably indicate different conviction levels. The scoring model's precision is likely +/- 0.5 at best. Only act on score gaps > 1.0-1.5 points.",
+      "Ignoring entry timing in favor of score. A stock scoring 9.5 but classified as Pass (below SMA200, falling trend) should receive ZERO allocation regardless of score. The entry timing classification should be a hard gate, not a soft modifier.",
+      "Recency bias in cluster scores. If one cluster (e.g., momentum) just had a strong quarter, it may dominate the composite score without reflecting durable quality. The dispersion adjustment partially addresses this."
+    ]
+  },
+
+  "sources": {
+    "academic_urls": [
+      "https://www.princeton.edu/~wbialek/rome/refs/kelly_56.pdf — Kelly (1956) original paper",
+      "https://www.edwardothorp.com/wp-content/uploads/2016/11/TheKellyCriterionAndTheStockMarket.pdf — Thorp (2006) Kelly in stock market context",
+      "https://faculty.london.edu/avmiguel/DeMiguel-Garlappi-Uppal-RFS.pdf — DeMiguel et al. (2009) 1/N vs optimal diversification",
+      "https://www.jstor.org/stable/2491062 — Grinold and Kahn (2000) Active Portfolio Management, fundamental law of active management",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2379636 — Ang (2014) factor investing and signal-weighted portfolios"
+    ],
+    "practitioner_urls": [
+      "https://www.aqr.com/Insights/Research — AQR research on factor portfolios and signal weighting",
+      "https://www.magicformulainvesting.com — Greenblatt Magic Formula (equal-weight approach)",
+      "https://www.vantharp.com — Van Tharp position sizing resources",
+      "https://www.minervini.com — Minervini conviction-based tiered sizing"
+    ]
+  },
+
+  "uncertain": [
+    "backtest_results"
+  ]
+}

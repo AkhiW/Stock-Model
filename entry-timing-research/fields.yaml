@@ -1,0 +1,68 @@
+fields:
+  basic_info:
+    description: "Core identification of the research item"
+    fields:
+      - name: topic_name
+        description: "Name of the specific topic or paper being researched"
+        detail_level: brief
+      - name: category
+        description: "Category: Price Targets, Entry Timing, or Stop Loss"
+        detail_level: brief
+      - name: primary_papers
+        description: "List of key academic papers with authors, year, journal, and full title"
+        detail_level: detailed
+
+  academic_evidence:
+    description: "Specific findings from academic research"
+    fields:
+      - name: key_findings
+        description: "The most important quantitative findings — specific numbers, percentages, alpha values, Sharpe ratios, return improvements. Be precise."
+        detail_level: detailed
+      - name: methodology
+        description: "How the research was conducted — sample period, universe, data source, methodology"
+        detail_level: moderate
+      - name: sample_details
+        description: "Sample size, time period, geographic scope, survivorship bias handling"
+        detail_level: moderate
+
+  design_validation:
+    description: "How the evidence validates or challenges our specific design choices"
+    fields:
+      - name: design_choice
+        description: "The specific design choice from our system being validated (e.g., '15% trailing stop', '60/40 PE blend', 'MAD -5% to +10%')"
+        detail_level: brief
+      - name: evidence_rating
+        description: "How well the evidence supports our design choice: Strong, Reasonable, Mixed, or Weak"
+        detail_level: brief
+      - name: alignment_analysis
+        description: "Detailed analysis of how the research findings align with or diverge from our specific thresholds and parameters"
+        detail_level: detailed
+      - name: recommended_adjustments
+        description: "Any adjustments suggested by the evidence (or 'None — design is well-supported')"
+        detail_level: moderate
+
+  practitioner_evidence:
+    description: "Evidence from practitioners, backtests, and real-world application"
+    fields:
+      - name: practitioner_sources
+        description: "Sources from quant firms (AQR, Research Affiliates, etc.), trading authors (Van Tharp, Clenow, Marwood), or industry studies"
+        detail_level: moderate
+      - name: backtest_results
+        description: "Specific backtest results with numbers — returns, Sharpe ratios, whipsaw rates, drawdowns"
+        detail_level: detailed
+      - name: implementation_pitfalls
+        description: "Common implementation mistakes or data issues to watch for"
+        detail_level: moderate
+
+  sources:
+    description: "URLs and references"
+    fields:
+      - name: academic_urls
+        description: "Direct URLs to papers on SSRN, journal sites, or PDFs"
+        detail_level: moderate
+      - name: practitioner_urls
+        description: "URLs to practitioner articles, backtest writeups, or data sources"
+        detail_level: moderate
+
+uncertain:
+  description: "Reserved field — auto-filled during deep research phase. Lists all field names where the agent was not confident in the value."

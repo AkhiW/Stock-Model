@@ -1,0 +1,47 @@
+topic: "Stock Entry Timing, Price Targets, and Stop Loss Strategies"
+
+items:
+  - name: "PE-Based Price Targets"
+    category: "Price Targets"
+    description: "Multiples-based price target using forward EPS × blended target PE (60% stock's own trailing PE, 40% sector median PE). Score tier adjustment (+10% premium for top decile). Hard caps at 30x PE and 50% upside. Research basis: Bradshaw (2002), Erkilet et al. (2022)."
+
+  - name: "Analyst Target Price Optimism"
+    category: "Price Targets"
+    description: "Academic evidence on analyst target price bias. Bradshaw, Huang & Tan (2013) on optimism magnitude. Using consensus as ceiling check only (flag if internal exceeds by >20%). Also Da, Hong & Lee (2016) on anchoring effects in valuation."
+
+  - name: "EV/EBITDA and P/B Fallback Methods"
+    category: "Price Targets"
+    description: "EV/EBITDA as fallback for stocks without reliable forward EPS — sector median multiple × EBITDA, bridge to equity value. Price-to-Book for financials — why PE breaks down for banks, ROE-P/B relationship. Pitfalls in the equity bridge (lease liabilities, minority interest, negative EV)."
+
+  - name: "Moving Average Distance (MAD) Timing Signal"
+    category: "Entry Timing"
+    description: "Avramov, Kaplanski & Subrahmanyam (2021) — MAD = (EMA21 - SMA200) / SMA200 as predictor of equity returns. Buy Now range: -5% to +10%. Pass threshold: <-10%. Behavioral explanation via anchoring to long-run moving averages."
+
+  - name: "52-Week High Proximity"
+    category: "Entry Timing"
+    description: "George & Hwang (2004) — nearness to 52-week high dominates momentum for predicting returns. Anchor bias mechanism. Buy Now threshold: within 20% of high. Pass threshold: >35% below high. International robustness evidence."
+
+  - name: "RSI and ADX Combination Signals"
+    category: "Entry Timing"
+    description: "Wilder (1978) RSI and ADX indicators. RSI 35-65 Buy Now range (tighter than standard 30-70). ADX >20 for trend confirmation. ADX override: RSI >70 with ADX >30 and rising does NOT disqualify. Evidence for combining RSI + ADX to reduce false signals."
+
+  - name: "SMA(200) Trend Filter and Slope"
+    category: "Entry Timing"
+    description: "200-day simple moving average as trend filter — academic evidence from Siegel and others. Does slope matter vs binary price-above/below? Optimal slope thresholds. Also: combining fundamental scoring with technical entry timing — does it improve risk-adjusted returns?"
+
+  - name: "Trailing Stop Loss Optimization"
+    category: "Stop Loss"
+    description: "Snorrason & Yusupov (2009) — optimal trailing stop at 15% for cumulative returns, 20% for average quarterly returns. Marwood (2021) — 30-year backtest on 11,000 stocks showing percentage stops outperform ATR chandelier stops. Why ATR trailing stops underperform."
+
+  - name: "Initial Stop Loss and ATR Multiplier"
+    category: "Stop Loss"
+    description: "Initial stop: max(entry - 2.5×ATR(14), SMA50 × 0.99). Hard cap at 15% max loss. StockDisciplines 20-year study on whipsaw rates — dramatic drop beyond 14-15%. Kaminski & Lo (2014) on when stop-loss rules add value. Han, Zhou & Zhu (2016) on taming momentum crashes."
+
+  - name: "Structural Invalidation and Stop Activation"
+    category: "Stop Loss"
+    description: "2 consecutive closes below 200 SMA as structural breakdown signal — evidence on false signal reduction. Trailing stop activation at 10% gain threshold. Comparison of fixed percentage vs ATR-based vs time-based stops for 6-12 month holds."
+
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results

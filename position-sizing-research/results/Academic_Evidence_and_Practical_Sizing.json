@@ -1,0 +1,285 @@
+{
+  "basic_info": {
+    "topic_name": "Academic Evidence on Optimal Portfolio Size and Practical Position Sizing for Personal Portfolios",
+    "category": "Research Foundation",
+    "primary_papers": [
+      {
+        "authors": "Evans, John L. and Archer, Stephen H.",
+        "year": 1968,
+        "title": "Diversification and the Reduction of Dispersion: An Empirical Analysis",
+        "journal": "The Journal of Finance",
+        "volume": "23(5)",
+        "pages": "761-767",
+        "key_contribution": "Foundational study showing that randomly selected portfolios of 8-10 stocks captured most diversification benefits, with diminishing marginal risk reduction beyond that point."
+      },
+      {
+        "authors": "Statman, Meir",
+        "year": 1987,
+        "title": "How Many Stocks Make a Diversified Portfolio?",
+        "journal": "Journal of Financial and Quantitative Analysis",
+        "volume": "22(3)",
+        "pages": "353-363",
+        "key_contribution": "Challenged Evans & Archer, arguing 30-40 stocks are needed for adequate diversification when using a mean-variance framework and accounting for borrowing costs."
+      },
+      {
+        "authors": "Campbell, John Y., Lettau, Martin, Malkiel, Burton G., and Xu, Yexiao",
+        "year": 2001,
+        "title": "Have Individual Stocks Become More Volatile? An Empirical Exploration of Idiosyncratic Risk",
+        "journal": "The Journal of Finance",
+        "volume": "56(1)",
+        "pages": "1-43",
+        "key_contribution": "Documented a significant upward trend in firm-level (idiosyncratic) volatility from the 1960s to the late 1990s, implying more stocks are needed for diversification over time."
+      },
+      {
+        "authors": "Kacperczyk, Marcin, Sialm, Clemens, and Zheng, Lu",
+        "year": 2005,
+        "title": "On the Industry Concentration of Actively Managed Equity Mutual Funds",
+        "journal": "The Journal of Finance",
+        "volume": "60(4)",
+        "pages": "1983-2011",
+        "key_contribution": "Found that mutual funds with more concentrated industry bets outperformed diversified peers by about 1.6% per year on a risk-adjusted basis, supporting the value of concentration for skilled managers."
+      },
+      {
+        "authors": "Brands, Simone, Brown, Stephen J., and Gallagher, David R.",
+        "year": 2005,
+        "title": "Portfolio Concentration and Investment Manager Performance",
+        "journal": "International Review of Finance",
+        "volume": "5(3-4)",
+        "pages": "149-174",
+        "key_contribution": "Using Australian fund data, found concentrated portfolios (fewer holdings) generated superior risk-adjusted returns compared to diversified portfolios, attributing this to manager conviction."
+      },
+      {
+        "authors": "Cohen, Randolph B., Polk, Christopher, and Silli, Bernhard",
+        "year": 2010,
+        "title": "Best Ideas",
+        "journal": "Working Paper (Harvard Business School / LSE)",
+        "volume": "N/A",
+        "pages": "N/A",
+        "key_contribution": "Showed that managers' highest-conviction positions (best ideas) significantly outperform the market and the rest of their portfolio. A portfolio of managers' top ideas earned alpha of approximately 1.6-4.0% per year, while non-top positions earned near-zero alpha."
+      },
+      {
+        "authors": "Yeung, Danny, Pellizzari, Paolo, Bird, Ron, and Abidin, Sazali",
+        "year": 2012,
+        "title": "Diversification versus Concentration... and the Winner Is?",
+        "journal": "Working Paper",
+        "volume": "N/A",
+        "pages": "N/A",
+        "key_contribution": "Simulation study showing that concentrated portfolios of skilled stock-pickers outperform diversified ones, but unskilled pickers are better off diversifying. The value of concentration depends on genuine stock selection ability."
+      },
+      {
+        "authors": "Cremers, Martijn and Petajisto, Antti",
+        "year": 2009,
+        "title": "How Active Is Your Fund Manager? A New Measure That Predicts Performance",
+        "journal": "The Review of Financial Studies",
+        "volume": "22(9)",
+        "pages": "3329-3365",
+        "key_contribution": "Introduced Active Share as a measure of portfolio deviation from benchmark. Found that high Active Share funds (often more concentrated) outperformed their benchmarks, while closet indexers underperformed after fees."
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      {
+        "finding": "The classic Evans & Archer (1968) result: portfolio standard deviation drops sharply from 1 stock (~49% annualized for their sample) to 8 stocks (~23%), then flattens. Going from 8 to 16 stocks reduces standard deviation by only another ~2 percentage points. Beyond 20 stocks, marginal risk reduction is negligible.",
+        "implication": "A small portfolio can capture most diversification benefits if stocks are not highly correlated."
+      },
+      {
+        "finding": "Statman (1987) argued Evans & Archer underestimated the required portfolio size. Using a mean-variance optimization framework and accounting for the cost of borrowing (lending/borrowing rate spread), Statman concluded that a well-diversified portfolio needs at least 30-40 stocks for a borrowing investor.",
+        "implication": "The 'right' number depends on the framework used. For investors who can't borrow at the risk-free rate, more stocks are needed."
+      },
+      {
+        "finding": "Campbell, Lettau, Malkiel & Xu (2001) documented that firm-level idiosyncratic volatility roughly doubled from the 1960s to the late 1990s (from about 15% to 30% annualized for the median stock), while market volatility remained relatively stable. This means a portfolio of 20 stocks in 2000 was less diversified than 20 stocks in 1960.",
+        "implication": "The number of stocks needed for diversification has increased over time. However, subsequent research by Brandt et al. (2010) showed this trend partially reversed after 2000."
+      },
+      {
+        "finding": "Cohen, Polk & Silli (2010) 'Best Ideas' study: Managers' highest-conviction positions (top 1-2 holdings by active weight) generated significant alpha of roughly 1.6% to 4.0% per year depending on the metric. The rest of the portfolio — added for diversification or regulatory reasons — earned near-zero alpha. Portfolios constructed only from managers' best ideas significantly outperformed.",
+        "implication": "Diversification within an active portfolio destroys alpha. Concentration in highest-conviction ideas is where value is created."
+      },
+      {
+        "finding": "Kacperczyk, Sialm & Zheng (2005): Mutual funds in the top quintile of industry concentration outperformed the bottom quintile by approximately 1.6% per year on a risk-adjusted basis (4-factor alpha). The effect was stronger among funds with better-informed managers.",
+        "implication": "Concentrated sector bets by skilled managers add value. This supports a system that selects from a scored universe rather than diversifying blindly."
+      },
+      {
+        "finding": "Brands, Brown & Gallagher (2005): Using Australian equity fund data (1997-2001), found that concentrated funds (fewer than 35 holdings) outperformed diversified funds by approximately 1.3% per year in risk-adjusted returns.",
+        "implication": "International evidence confirms the concentration premium for skilled active managers."
+      },
+      {
+        "finding": "Cremers & Petajisto (2009): High Active Share funds (>80%, typically more concentrated) outperformed their benchmarks by about 1.5-2.0% per year after fees. Closet indexers (Active Share <60%) underperformed after fees.",
+        "implication": "If you are going to be active, be very active. A 5-stock portfolio from a scoring system is extremely high Active Share by construction."
+      },
+      {
+        "finding": "Critical caveat from Yeung et al. (2012): Concentration only helps if the stock picker has genuine skill. For an unskilled picker, concentration amplifies losses. The break-even skill level for concentration to beat diversification is relatively modest but must be positive.",
+        "implication": "The scoring system must demonstrate positive stock selection ability for a 5-stock portfolio to be defensible. Without edge, equal-weight 20-stock would be safer."
+      }
+    ],
+    "methodology": "Evans & Archer used random portfolio simulation from NYSE stocks (1958-1967), measuring standard deviation as the sole risk metric. Statman extended this with a mean-variance utility framework. Campbell et al. decomposed CRSP stock returns into market, industry, and firm-level components using variance decomposition. Cohen et al. used 13F filings (1991-2005) to identify managers' highest-conviction holdings and constructed hypothetical 'best ideas' portfolios. Kacperczyk et al. used CRSP and Thomson Financial mutual fund data with Carhart 4-factor model regressions. Brands et al. used Australian Mercer investment manager database with Jensen's alpha and information ratio measures.",
+    "sample_details": [
+      {
+        "paper": "Evans & Archer (1968)",
+        "sample": "470 NYSE-listed stocks, semi-annual returns",
+        "period": "1958-1967",
+        "geography": "US"
+      },
+      {
+        "paper": "Statman (1987)",
+        "sample": "NYSE stocks, extends Evans & Archer framework",
+        "period": "1926-1984 (various sub-periods)",
+        "geography": "US"
+      },
+      {
+        "paper": "Campbell, Lettau, Malkiel & Xu (2001)",
+        "sample": "All CRSP common stocks",
+        "period": "1962-1997",
+        "geography": "US"
+      },
+      {
+        "paper": "Cohen, Polk & Silli (2010)",
+        "sample": "Approximately 4,000 institutional equity portfolios from 13F filings",
+        "period": "1991-2005",
+        "geography": "US"
+      },
+      {
+        "paper": "Kacperczyk, Sialm & Zheng (2005)",
+        "sample": "1,771 actively managed US equity mutual funds",
+        "period": "1984-1999",
+        "geography": "US"
+      },
+      {
+        "paper": "Brands, Brown & Gallagher (2005)",
+        "sample": "54 Australian equity fund managers",
+        "period": "1997-2001",
+        "geography": "Australia"
+      }
+    ]
+  },
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system selecting top 5 stocks, scored 1-10 via multi-factor model (7 clusters: earnings quality, momentum, value, profitability, growth, balance sheet, insider). Entry timing classification (Buy Now / Watch Zone / Pass). Initial stop at max(entry - 2.5x ATR(14), SMA50 x 0.99) with 15% cap. Trailing stop at 15% below running high, activating after 10% gain. Personal investor, non-institutional.",
+    "recommended_approach": "A 5-stock concentrated portfolio is academically defensible IF the scoring system demonstrates genuine stock selection skill, which is the critical assumption. The Cohen et al. 'Best Ideas' evidence directly supports this design: the top-ranked picks from a multi-factor model are analogous to a manager's highest-conviction positions. However, several practical safeguards are essential: (1) Equal-weight the 5 positions at 20% each as the baseline — do not score-weight unless backtesting proves score magnitude predicts return magnitude. (2) Never deploy all capital at once; use the Buy Now / Watch Zone classification to scale in. (3) Maintain a cash buffer (10-20% of portfolio) for weeks when fewer than 5 stocks qualify as Buy Now. (4) The existing stop-loss system (initial + trailing) partially compensates for concentration risk by limiting downside per position. (5) For portfolios under $25K, consider holding only 3-4 positions to avoid position sizes too small to matter after commissions. (6) The S&P 500 universe constraint already eliminates micro-cap and illiquid stock risk, which is where concentration risk is most dangerous.",
+    "sizing_formula": {
+      "method": "Equal-weight with cash buffer and entry timing gating",
+      "formula": "position_size = (total_portfolio_value * allocation_pct) / num_buy_now_stocks",
+      "rules": [
+        "Base allocation per stock = 20% of total portfolio (for 5 stocks)",
+        "Only allocate to stocks classified as 'Buy Now' — Watch Zone and Pass stocks get $0",
+        "If fewer than 5 stocks are Buy Now, hold the remainder in cash (do not upsize other positions beyond 25%)",
+        "Maximum single position = 25% of portfolio (hard cap even if only 2 stocks are Buy Now — hold 50% cash rather than go 50/50)",
+        "If portfolio < $25K: reduce to top 3-4 positions at 25-33% each",
+        "If portfolio > $100K: consider expanding to top 8-10 positions at 10-12.5% each for reduced volatility",
+        "Rebalance weekly only if a position drifts >5 percentage points from target weight (e.g., 20% target, rebalance if >25% or <15%)",
+        "Stop-loss exit: when a stop is triggered, sell the full position and hold as cash until the next weekly scoring cycle"
+      ],
+      "inputs": ["total_portfolio_value", "num_buy_now_stocks", "current_position_weights"],
+      "outputs": ["target_dollar_amount_per_position", "cash_reserve_amount"]
+    },
+    "example_calculation": {
+      "scenario": "$50,000 portfolio, weekly scoring produces top 5 stocks",
+      "stocks": [
+        {"rank": 1, "ticker": "AAPL", "score": 8.7, "entry_timing": "Buy Now"},
+        {"rank": 2, "ticker": "MSFT", "score": 8.3, "entry_timing": "Buy Now"},
+        {"rank": 3, "ticker": "UNH", "score": 7.9, "entry_timing": "Watch Zone"},
+        {"rank": 4, "ticker": "JPM", "score": 7.6, "entry_timing": "Buy Now"},
+        {"rank": 5, "ticker": "LLY", "score": 7.4, "entry_timing": "Watch Zone"}
+      ],
+      "calculation_steps": [
+        "Step 1: Only 3 of 5 stocks are Buy Now (AAPL, MSFT, JPM)",
+        "Step 2: Base allocation = $50,000 * 20% = $10,000 per stock",
+        "Step 3: Allocate $10,000 each to AAPL, MSFT, JPM = $30,000 deployed",
+        "Step 4: Remaining $20,000 (40%) held in cash — do NOT upsize the 3 positions to 33% each",
+        "Step 5: If next week UNH flips to Buy Now, allocate $10,000 to UNH from cash reserve",
+        "Step 6: Rebalance check: if AAPL appreciates to $12,800 (25.6% of $50K), it exceeds the 25% drift threshold — trim to $10,000 and add $2,800 to cash"
+      ],
+      "result": {
+        "AAPL": "$10,000 (20%)",
+        "MSFT": "$10,000 (20%)",
+        "JPM": "$10,000 (20%)",
+        "UNH": "$0 (Watch Zone — waiting)",
+        "LLY": "$0 (Watch Zone — waiting)",
+        "Cash": "$20,000 (40%)"
+      },
+      "notes": "This conservative approach means many weeks the portfolio is only 40-80% invested. This is by design — the system is a patient watchlist builder, not a fully-invested momentum strategy. Cash drag in bull markets is the cost of concentration risk management."
+    }
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Warren Buffett / Charlie Munger — Berkshire Hathaway shareholder letters",
+        "key_insight": "Buffett has consistently advocated for concentration: 'Diversification is protection against ignorance. It makes little sense if you know what you are doing.' Berkshire's equity portfolio is famously concentrated, with the top 5 holdings often representing >70% of the portfolio.",
+        "caveat": "Buffett has unique advantages (permanent capital, no redemptions, insurance float) that personal investors do not have."
+      },
+      {
+        "source": "Joel Greenblatt — 'The Little Book That Beats the Market' (2005, 2010)",
+        "key_insight": "Greenblatt's Magic Formula backtests showed that a portfolio of 5-8 stocks selected by his two-factor model (earnings yield + ROIC) had higher average returns but significantly higher variance than 20-30 stock portfolios. He recommended 20-30 stocks for most investors but acknowledged that 5-8 stocks would outperform on average if the investor could tolerate the volatility.",
+        "caveat": "Greenblatt specifically warned that a 5-stock portfolio could underperform the market for 1-3 year stretches even with a good model."
+      },
+      {
+        "source": "Mark Minervini — 'Trade Like a Stock Market Wizard' (2013)",
+        "key_insight": "Minervini, a US Investing Championship winner, typically held 4-8 concentrated positions. He managed risk through strict stop losses rather than diversification. His framework: 'Control risk through position management, not through diluting your best ideas across too many names.'",
+        "caveat": "Minervini is a growth/momentum trader with decades of experience. His approach requires active daily management, unlike a weekly system."
+      },
+      {
+        "source": "William O'Neil — 'How to Make Money in Stocks' (CAN SLIM methodology)",
+        "key_insight": "O'Neil advocated holding no more than 4-5 stocks for accounts under $100K and no more than 6-7 for larger accounts. His position sizing rule: invest 20-25% in each of your top picks. He combined concentration with a strict 7-8% stop loss rule.",
+        "caveat": "CAN SLIM is a growth stock methodology and may not apply equally to all factor approaches."
+      },
+      {
+        "source": "Ed Thorp — 'A Man for All Markets' (2017)",
+        "key_insight": "Thorp, the father of quantitative investing, used Kelly Criterion-inspired position sizing. For a system with a known edge (win rate and payoff ratio), Kelly suggests concentrating more in higher-edge opportunities. However, Thorp himself recommended using half-Kelly or less in practice to reduce variance and drawdowns.",
+        "caveat": "Kelly sizing requires accurate estimation of edge, which is extremely difficult in equity markets."
+      }
+    ],
+    "backtest_results": [
+      {
+        "description": "Greenblatt Magic Formula portfolio size comparison (backtested 1988-2004)",
+        "details": "5-stock portfolio: average annual return ~30.8% but with annual return range of -25% to +96%. 30-stock portfolio: average annual return ~23.7% with narrower range of -5% to +53%. The 5-stock portfolio had roughly 2x the standard deviation of the 30-stock portfolio.",
+        "source": "Joel Greenblatt, 'The Little Book That Beats the Market'",
+        "note": "[uncertain] — exact figures are approximate from the book's tables, which used specific rebalancing rules"
+      },
+      {
+        "description": "S&P 500 random portfolio simulation — risk vs. number of holdings",
+        "details": "Using S&P 500 stocks (2000-2020 approximate), randomly selected portfolios: 5 stocks had tracking error vs. S&P 500 of approximately 15-18% annualized; 10 stocks: ~10-12%; 20 stocks: ~6-8%; 50 stocks: ~3-4%. A 5-stock portfolio could underperform the index by 15%+ in a given year purely from idiosyncratic risk, even with average stock selection.",
+        "source": "Various academic simulations consistent with DeMiguel, Garlappi & Uppal (2009) methodology",
+        "note": "[uncertain] — exact tracking error figures are synthesized from multiple sources"
+      },
+      {
+        "description": "Cohen, Polk & Silli 'Best Ideas' backtest (1991-2005)",
+        "details": "A portfolio of each institutional manager's single best idea (highest active weight holding) earned Carhart 4-factor alpha of approximately 1.6% per year (t-stat ~3.0). A portfolio of top-2 best ideas earned similar alpha. Positions ranked 3rd and below earned statistically insignificant alpha. This directly supports the hypothesis that a manager's top picks carry the alpha.",
+        "source": "Cohen, Polk & Silli (2010 working paper)",
+        "note": "The working paper has been widely cited but has had multiple revisions. Alpha estimates vary slightly across versions."
+      }
+    ],
+    "implementation_pitfalls": [
+      "Survivorship bias: Most studies showing concentration wins use data that includes survivorship bias. Concentrated portfolios that blow up disappear from the dataset. A 5-stock portfolio with one bankruptcy (20% loss) is devastating.",
+      "Correlation spikes in crises: During market stress, correlations among all stocks rise sharply (often to 0.7-0.9). A 5-stock portfolio within the S&P 500 will behave very similarly to a 20-stock portfolio in a crash — diversification benefit is minimal exactly when you need it most.",
+      "Overconfidence in the model: The scoring system may have high in-sample accuracy but poor out-of-sample performance. Without at least 2-3 years of paper-traded or live results, concentrating in 5 stocks is a high-variance bet on model quality.",
+      "Rebalancing costs: With only 5 positions, weekly turnover of even 1 stock means 20% portfolio turnover. At typical retail spreads, this is manageable for S&P 500 names but adds up over a year. Estimate 0.3-0.5% annual drag from spreads on weekly rebalancing.",
+      "Psychological difficulty: A 5-stock portfolio will regularly have 1-2 stocks down 10-15%. Research on loss aversion (Kahneman & Tversky, 1979) shows losses feel roughly 2x as painful as equivalent gains. Many investors abandon concentrated strategies during normal drawdowns, locking in losses.",
+      "Tax inefficiency: Frequent turnover in a concentrated portfolio generates short-term capital gains. For a personal investor in a taxable account, this can reduce after-tax returns by 1-3% annually depending on tax bracket.",
+      "Sector concentration risk: If the scoring model consistently favors a single sector (e.g., technology), the 5-stock portfolio may have extreme sector concentration. The system already uses sector-relative scoring, which helps, but does not guarantee sector diversification in the output."
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://doi.org/10.2307/2325905 — Evans & Archer (1968), Journal of Finance",
+      "https://doi.org/10.2307/2331014 — Statman (1987), JFQA",
+      "https://doi.org/10.1111/0022-1082.00318 — Campbell, Lettau, Malkiel & Xu (2001), Journal of Finance",
+      "https://doi.org/10.1111/j.1540-6261.2005.00785.x — Kacperczyk, Sialm & Zheng (2005), Journal of Finance",
+      "https://doi.org/10.1111/j.1468-2443.2005.00054.x — Brands, Brown & Gallagher (2005), International Review of Finance",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1364827 — Cohen, Polk & Silli (2010), Best Ideas (SSRN)",
+      "https://doi.org/10.1093/rfs/hhp057 — Cremers & Petajisto (2009), Review of Financial Studies",
+      "https://doi.org/10.1016/j.jfineco.2007.02.003 — DeMiguel, Garlappi & Uppal (2009), Journal of Financial Economics"
+    ],
+    "practitioner_urls": [
+      "https://www.berkshirehathaway.com/letters/letters.html — Buffett shareholder letters on concentration",
+      "[uncertain] — Greenblatt Magic Formula backtests from 'The Little Book That Beats the Market' (book, not online)",
+      "[uncertain] — Minervini position sizing from 'Trade Like a Stock Market Wizard' (book, not online)"
+    ]
+  },
+  "uncertain": [
+    "practitioner_evidence.backtest_results[0].details — Greenblatt exact return figures are approximate from memory of book tables",
+    "practitioner_evidence.backtest_results[1].details — Tracking error figures synthesized from multiple sources, not a single definitive study",
+    "sources.practitioner_urls — Some practitioner sources are books without stable URLs",
+    "academic_evidence.key_findings[2] — Campbell et al. idiosyncratic volatility figures (15% to 30%) are approximate median values",
+    "academic_evidence.key_findings[0] — Evans & Archer exact standard deviation figures (49%, 23%) are approximate from the original tables",
+    "primary_papers[5].key_contribution — Cohen Polk Silli alpha range of 1.6-4.0% varies across paper revisions and specifications"
+  ]
+}

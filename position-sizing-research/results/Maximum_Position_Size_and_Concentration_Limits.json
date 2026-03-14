@@ -1,0 +1,393 @@
+{
+  "basic_info": {
+    "topic_name": "Maximum Position Size and Concentration Limits",
+    "category": "Risk Management",
+    "primary_papers": [
+      {
+        "authors": "Meir Statman",
+        "year": 1987,
+        "title": "How Many Stocks Make a Diversified Portfolio?",
+        "journal": "Journal of Financial and Quantitative Analysis",
+        "volume": "22(3)",
+        "pages": "353-363",
+        "note": "Extended Evans & Archer with utility-based framework. Found 30-40 stocks needed for adequate diversification depending on borrowing/lending assumptions."
+      },
+      {
+        "authors": "John L. Evans, Stephen H. Archer",
+        "year": 1968,
+        "title": "Diversification and the Reduction of Dispersion: An Empirical Analysis",
+        "journal": "Journal of Finance",
+        "volume": "23(5)",
+        "pages": "761-767",
+        "note": "Foundational paper showing diminishing marginal diversification benefit beyond 8-10 randomly selected stocks."
+      },
+      {
+        "authors": "Lawrence Fisher, James H. Lorie",
+        "year": 1970,
+        "title": "Some Studies of Variability of Returns on Investments in Common Stocks",
+        "journal": "Journal of Business",
+        "volume": "43(2)",
+        "pages": "99-134",
+        "note": "Mapped the diversification curve from 1 to N stocks using NYSE data 1926-1965."
+      },
+      {
+        "authors": "Bruno Solnik",
+        "year": 1974,
+        "title": "Why Not Diversify Internationally Rather Than Domestically?",
+        "journal": "Financial Analysts Journal",
+        "volume": "30(4)",
+        "pages": "48-54",
+        "note": "Showed domestic diversification has a floor set by systematic risk; international diversification pushes the floor lower."
+      },
+      {
+        "authors": "Kacperczyk, Sialm, Zheng",
+        "year": 2005,
+        "title": "On the Industry Concentration of Actively Managed Equity Mutual Funds",
+        "journal": "Journal of Finance",
+        "volume": "60(4)",
+        "pages": "1983-2011",
+        "note": "Industry-concentrated funds outperformed diversified peers by ~1% annually, but with wider dispersion."
+      },
+      {
+        "authors": "Randolph B. Cohen, Christopher Polk, Bernhard Silli",
+        "year": 2010,
+        "title": "Best Ideas",
+        "journal": "Working Paper (Harvard/LSE), published Management Science 2024",
+        "note": "Strongest academic evidence for concentration: managers' top holdings outperform rest of their portfolios by 1.6% per quarter."
+      },
+      {
+        "authors": "Cremers, Petajisto",
+        "year": 2009,
+        "title": "How Active Is Your Fund Manager? A New Measure That Predicts Performance",
+        "journal": "Review of Financial Studies",
+        "volume": "22(9)",
+        "pages": "3329-3365",
+        "note": "High Active Share (concentrated, benchmark-different) funds outperformed by 1.1-1.5% per year after fees."
+      },
+      {
+        "authors": "DeMiguel, Garlappi, Uppal",
+        "year": 2009,
+        "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio?",
+        "journal": "Review of Financial Studies",
+        "volume": "22(5)",
+        "pages": "1915-1953",
+        "note": "Found 1/N (equal weight) outperforms most optimization-based allocation methods out of sample. Relevant to whether score-tilting adds value over equal weight in small portfolios."
+      },
+      {
+        "authors": "Joel Greenblatt",
+        "year": 2006,
+        "title": "The Little Book That Beats the Market",
+        "journal": "Book (Wiley)",
+        "note": "Practitioner evidence on concentrated value portfolios. 5-stock portfolios had higher returns but dramatically higher variance than 20-30 stock versions."
+      },
+      {
+        "authors": "William F. Sharpe",
+        "year": 1972,
+        "title": "Diversification and Portfolio Risk",
+        "journal": "Financial Analysts Journal",
+        "note": "Early mapping of the residual risk reduction curve as a function of number of holdings."
+      },
+      {
+        "authors": "Yeung, Pellizzari, Bird, Abidin",
+        "year": 2012,
+        "title": "Diversification Versus Concentration... and the Winner Is?",
+        "journal": "Working Paper (UTS)",
+        "note": "Concentrated high-conviction portfolios outperform when manager skill is present; diversification wins when skill is absent or negative."
+      },
+      {
+        "authors": "Campbell, Lettau, Malkiel, Xu",
+        "year": 2001,
+        "title": "Have Individual Stocks Become More Volatile? An Empirical Exploration of Idiosyncratic Risk",
+        "journal": "Journal of Finance",
+        "volume": "56(1)",
+        "pages": "1-43",
+        "note": "Documented rising idiosyncratic volatility through the 1990s, implying more stocks needed for diversification than Evans & Archer originally found."
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      {
+        "finding": "The diversification curve is steep at first, then flattens rapidly",
+        "detail": "Evans & Archer (1968) showed portfolio standard deviation drops from ~21% (1 stock) to ~12.5% (8 stocks) to ~11.5% (16 stocks) to ~11% (32 stocks), approaching the market level of ~10.5%. Approximately 75% of achievable diversification benefit is captured by 8-10 randomly selected stocks, and ~90% by 15-20 stocks.",
+        "source": "Evans & Archer (1968), Fisher & Lorie (1970)"
+      },
+      {
+        "finding": "A well-diversified portfolio needs 30-40 stocks under utility-based analysis",
+        "detail": "Statman (1987) went beyond simple risk reduction to incorporate the cost-benefit tradeoff. Using a mean-variance utility framework, he found that a borrowing investor (who can lever) needs at least 30 stocks, while a lending investor needs approximately 40. The marginal benefit of diversification must be weighed against transaction costs, monitoring costs, and dilution of best ideas.",
+        "source": "Statman (1987)"
+      },
+      {
+        "finding": "Rising idiosyncratic volatility means more stocks may be needed than classic studies suggest",
+        "detail": "Campbell, Lettau, Malkiel, and Xu (2001) showed that firm-level idiosyncratic volatility roughly doubled from the 1960s through the late 1990s, while market-level volatility remained relatively stable. This means more stocks are needed to diversify away idiosyncratic risk than Evans & Archer found in their 1958-1967 sample. Some researchers have argued 50+ stocks are needed for adequate diversification in the modern era.",
+        "source": "Campbell et al. (2001)"
+      },
+      {
+        "finding": "Concentration works when backed by genuine skill or information advantage",
+        "detail": "Cohen, Polk & Silli (2010) 'Best Ideas' paper found fund managers' highest-conviction positions (top 1-2 holdings) outperformed by 1.6% per quarter (approximately 6.4% annualized). A hypothetical portfolio of all managers' single best ideas significantly outperformed both the rest of their portfolios and the market. This is the strongest academic evidence supporting concentrated portfolios for skilled stock pickers.",
+        "source": "Cohen, Polk, Silli (2010)"
+      },
+      {
+        "finding": "Sector-concentrated funds outperform but with wider dispersion",
+        "detail": "Kacperczyk et al. (2005) found industry-concentrated mutual funds outperformed diversified funds by approximately 1% per year on average. However, the distribution of outcomes was wider -- concentrated funds had both more big winners and more big losers. This suggests sector concentration is a bet on skill; without genuine skill, diversification dominates.",
+        "source": "Kacperczyk, Sialm, Zheng (2005)"
+      },
+      {
+        "finding": "High Active Share predicts outperformance, supporting concentration",
+        "detail": "Cremers & Petajisto (2009) defined Active Share as the fraction of portfolio holdings that differ from the benchmark. High Active Share funds (concentrated, benchmark-different) outperformed by 1.1-1.5% per year after fees. Low Active Share ('closet indexers') underperformed. A 5-stock portfolio drawn from the S&P 500 would inherently have very high Active Share (~95%+).",
+        "source": "Cremers & Petajisto (2009)"
+      },
+      {
+        "finding": "Equal weight (1/N) is surprisingly hard to beat in small portfolios",
+        "detail": "DeMiguel, Garlappi, and Uppal (2009) found that naive 1/N allocation outperformed 14 different optimization-based methods out of sample across multiple datasets. The required estimation window to reliably beat 1/N with mean-variance optimization was approximately 3,000 months for a 25-asset portfolio. For a 5-stock portfolio, this implies score-based tilting may not add value over equal weight unless the scoring model has a very high information coefficient.",
+        "source": "DeMiguel, Garlappi, Uppal (2009)"
+      },
+      {
+        "finding": "Tracking error for a 5-stock portfolio is very high but irrelevant for a personal investor",
+        "detail": "A 5-stock equal-weighted portfolio drawn from the S&P 500 will typically exhibit annualized tracking error of 15-25% versus the index. A 20-stock portfolio reduces this to 5-10%. For a personal investor who does not benchmark against the S&P 500 and has a multi-year horizon, tracking error is not the relevant risk measure -- absolute drawdown and risk of permanent capital loss are.",
+        "source": "Sharpe (1972), derived from standard portfolio theory"
+      },
+      {
+        "finding": "5-stock portfolios: high average returns but extreme variance",
+        "detail": "Greenblatt (2006) backtested Magic Formula concentrated portfolios. 5-stock portfolios had average annual returns of ~19.5% but standard deviation of ~35% and worst single year of approximately -25%. 30-stock portfolios had average annual returns of ~17% with standard deviation of ~18% and worst year of approximately -15%. The 2.5% higher return came with nearly double the volatility.",
+        "source": "Greenblatt (2006)"
+      },
+      {
+        "finding": "Correlation spikes in crises negate diversification benefits of small portfolios",
+        "detail": "In market stress, cross-stock correlations spike dramatically. During the 2008 financial crisis, average pairwise correlations among S&P 500 stocks rose from ~0.3 to ~0.7. During the COVID crash (March 2020), correlations exceeded 0.85. A 5-stock portfolio that appears diversified in normal times can behave like a 2-stock portfolio in a crisis, making the effective diversification far less than intended.",
+        "source": "Multiple empirical studies; Solnik & Longin (2001) on correlation asymmetry"
+      },
+      {
+        "finding": "Position size caps of 20-25% are standard for concentrated equity strategies",
+        "detail": "Regulatory frameworks provide guidance: US mutual funds (1940 Act) require 75% of assets in positions no larger than 5% each (the '75-5-10 rule'), but the remaining 25% can be concentrated. Hedge fund best practice for concentrated equity is typically 10-20% maximum position sizes. For personal portfolios, 20% (equal weight across 5) to 25% (maximum tilt) is a reasonable range supported by practitioner consensus.",
+        "source": "SEC Investment Company Act of 1940; practitioner consensus"
+      }
+    ],
+    "methodology": "Evans & Archer (1968) used Monte Carlo simulation of randomly selected portfolios from 470 NYSE securities over 60 semi-annual observations, measuring portfolio standard deviation as a function of number of holdings. Statman (1987) extended this with a utility-maximization framework comparing marginal benefit of risk reduction against marginal cost of transaction/monitoring. Cohen, Polk & Silli (2010) used quarterly 13F filings from all US equity mutual funds (1984-2007) to track performance of top holdings versus the rest of the portfolio. Kacperczyk et al. (2005) measured industry concentration using the Herfindahl index across 2,744 US equity funds. DeMiguel et al. (2009) compared 14 optimization models against 1/N using rolling out-of-sample tests across 7 datasets. Campbell et al. (2001) decomposed total return variance into market, industry, and firm-specific components using daily data.",
+    "sample_details": "Evans & Archer: 470 NYSE stocks 1958-1967. Statman: NYSE stocks 1970-1985. Cohen/Polk/Silli: All US equity mutual funds quarterly 13F filings 1984-2007. Kacperczyk et al.: 2,744 US equity mutual funds 1984-1999. DeMiguel et al.: 7 datasets including US industry portfolios, international indices, and individual stocks, 1963-2004. Fisher & Lorie: NYSE stocks 1926-1965. Campbell et al.: All CRSP daily stock data 1962-1997. Greenblatt: All US equities with market cap > $50M 1988-2004."
+  },
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system selecting top 5 stocks with scores 1-10. Entry timing classifier (Buy Now / Watch Zone / Pass). Initial stop at max(entry - 2.5x ATR, SMA50 x 0.99) capped at 15%. Trailing stop at 15% below running high after 10% gain. Personal investor, not benchmarked to index.",
+    "recommended_approach": "For a 5-stock concentrated portfolio from a systematic scoring model, use a hybrid equal-weight / score-tilt approach with hard caps and sector limits. The academic evidence (DeMiguel et al. 2009) suggests equal weight is hard to beat, but the Best Ideas literature (Cohen et al. 2010) supports modestly tilting toward highest-conviction picks. Specific rules: (1) Base allocation: 20% per position (equal weight across 5 stocks). (2) Score-tilt adjustment: Allow +/- 5% tilt based on score rank within the top 5 (highest-scored stock can go to 25%, lowest to 15%). (3) Hard single-position cap: 25% of portfolio. Never exceed this regardless of conviction. This cap is supported by Greenblatt's evidence that 5-stock portfolios already carry extreme variance. (4) Sector concentration cap: Maximum 40% in any single GICS sector (i.e., at most 2 stocks from the same sector). If the top 5 contains 3+ stocks from one sector, replace the lowest-scored same-sector stock with the next-highest-scoring stock from a different sector. This mitigates the correlation spike risk documented by Solnik & Longin. (5) Cash buffer: If fewer than 3 stocks are classified Buy Now, hold the remainder in cash rather than forcing entry on Watch Zone or Pass stocks. This means the system may be 40-60% invested at times, which is acceptable and even desirable for a patient weekly system. (6) Dollar-risk cap per position: If a stock's ATR-based stop implies > 12% risk from entry, reduce position size so that maximum dollar loss per position does not exceed 2.5% of portfolio value (i.e., position_size = min(base_allocation, 0.025 * portfolio_value / stop_distance_pct)). This prevents wide-stop stocks from dominating portfolio risk. (7) Rebalancing hysteresis: Do not replace a position unless the stock drops below rank 10 in the scoring model, to reduce turnover and tax drag.",
+    "sizing_formula": {
+      "name": "Equal-Weight-Plus-Tilt with Risk Cap",
+      "inputs": {
+        "num_buy_now": "Number of stocks classified Buy Now in the top 5 (0-5)",
+        "score_rank": "Rank of this stock within the top 5 by score (1 = highest)",
+        "entry_price": "Current entry price in dollars",
+        "stop_price": "Computed stop price from entry_signals.py",
+        "portfolio_value": "Total portfolio value in dollars",
+        "sector_allocations": "Dictionary of current sector -> total allocated percentage"
+      },
+      "steps": [
+        "Step 1: If stock is not Buy Now, allocation = 0%. Skip remaining steps.",
+        "Step 2: base_pct = 0.20 (equal weight for 5 positions).",
+        "Step 3: rank_tilt = (3 - score_rank) * 0.025. Rank 1 -> +0.05, Rank 2 -> +0.025, Rank 3 -> 0, Rank 4 -> -0.025, Rank 5 -> -0.05.",
+        "Step 4: score_adjusted_pct = base_pct + rank_tilt. Range: 0.15 to 0.25.",
+        "Step 5: stop_distance_pct = (entry_price - stop_price) / entry_price.",
+        "Step 6: max_risk_pct = 0.025 (2.5% of portfolio max dollar risk per position).",
+        "Step 7: risk_capped_pct = min(score_adjusted_pct, max_risk_pct / stop_distance_pct).",
+        "Step 8: position_cap_pct = min(risk_capped_pct, 0.25). Hard cap at 25%.",
+        "Step 9: Sector check. If adding this stock would push its GICS sector above 40% total allocation, reduce this position until sector total = 40%.",
+        "Step 10: final_pct = result of step 9. Compute dollar_amount = final_pct * portfolio_value.",
+        "Step 11: If fewer than 5 stocks are Buy Now, remaining capital stays in cash. Do not redistribute to existing positions above 25%."
+      ],
+      "output": "Dollar amount and percentage allocation for each stock, plus cash remainder"
+    },
+    "example_calculation": {
+      "portfolio_value": 50000,
+      "scenario": "4 of 5 top stocks are Buy Now, 1 is Watch Zone",
+      "stocks": [
+        {
+          "ticker": "AAPL",
+          "score": 8.7,
+          "rank": 1,
+          "sector": "Technology",
+          "entry_timing": "Buy Now",
+          "entry_price": 185,
+          "stop_price": 170,
+          "stop_distance_pct": "8.1%",
+          "base_pct": "20%",
+          "rank_tilt": "+5%",
+          "score_adjusted_pct": "25%",
+          "risk_check": "$12,500 x 8.1% = $1,013 risk (under $1,250 cap). Pass.",
+          "sector_check": "Tech = 25%. Under 40% cap. Pass.",
+          "final_pct": "25%",
+          "dollar_allocation": 12500
+        },
+        {
+          "ticker": "UNH",
+          "score": 8.3,
+          "rank": 2,
+          "sector": "Healthcare",
+          "entry_timing": "Buy Now",
+          "entry_price": 520,
+          "stop_price": 480,
+          "stop_distance_pct": "7.7%",
+          "base_pct": "20%",
+          "rank_tilt": "+2.5%",
+          "score_adjusted_pct": "22.5%",
+          "risk_check": "$11,250 x 7.7% = $866 risk (under $1,250 cap). Pass.",
+          "sector_check": "Healthcare = 22.5%. Under 40% cap. Pass.",
+          "final_pct": "22.5%",
+          "dollar_allocation": 11250
+        },
+        {
+          "ticker": "CAT",
+          "score": 7.9,
+          "rank": 3,
+          "sector": "Industrials",
+          "entry_timing": "Buy Now",
+          "entry_price": 310,
+          "stop_price": 285,
+          "stop_distance_pct": "8.1%",
+          "base_pct": "20%",
+          "rank_tilt": "0%",
+          "score_adjusted_pct": "20%",
+          "risk_check": "$10,000 x 8.1% = $810 risk (under $1,250 cap). Pass.",
+          "sector_check": "Industrials = 20%. Under 40% cap. Pass.",
+          "final_pct": "20%",
+          "dollar_allocation": 10000
+        },
+        {
+          "ticker": "JPM",
+          "score": 7.5,
+          "rank": 4,
+          "sector": "Financials",
+          "entry_timing": "Buy Now",
+          "entry_price": 195,
+          "stop_price": 175,
+          "stop_distance_pct": "10.3%",
+          "base_pct": "20%",
+          "rank_tilt": "-2.5%",
+          "score_adjusted_pct": "17.5%",
+          "risk_check": "$8,750 x 10.3% = $901 risk (under $1,250 cap). Pass.",
+          "sector_check": "Financials = 17.5%. Under 40% cap. Pass.",
+          "final_pct": "17.5%",
+          "dollar_allocation": 8750
+        },
+        {
+          "ticker": "LLY",
+          "score": 7.2,
+          "rank": 5,
+          "sector": "Healthcare",
+          "entry_timing": "Watch Zone",
+          "note": "Watch Zone -- no allocation until transition to Buy Now. If it were Buy Now, sector check would flag Healthcare at 22.5% + 15% = 37.5%, which is under the 40% cap, so it would pass.",
+          "final_pct": "0%",
+          "dollar_allocation": 0
+        }
+      ],
+      "summary": "Total invested: $42,500 (85.0%). Cash: $7,500 (15.0%). The cash reserve exists because LLY is Watch Zone. Maximum dollar risk if all 4 stops hit simultaneously: $1,013 + $866 + $810 + $901 = $3,590 (7.2% of portfolio). This is a manageable worst-case scenario for a personal investor. The sector diversification is good: Tech 25%, Healthcare 22.5%, Industrials 20%, Financials 17.5%. No sector exceeds 40%."
+    }
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Joel Greenblatt - The Little Book That Beats the Market (2006)",
+        "detail": "Recommends minimum 20-30 stocks for his Magic Formula approach. Explicitly warns that 5-stock portfolios have too much variance for most investors despite higher average returns. His backtests showed 5-stock portfolios underperformed the market in 1 out of every 6 years despite long-run outperformance."
+      },
+      {
+        "source": "Warren Buffett / Charlie Munger",
+        "detail": "Repeatedly advocate for concentrated portfolios of 5-10 best ideas for investors who can analyze businesses deeply. Buffett: 'Diversification is protection against ignorance. It makes little sense if you know what you are doing.' However, Berkshire itself typically holds 40+ public equity positions, with top 5 comprising roughly 70-75% of the equity portfolio -- a concentrated but not ultra-concentrated approach."
+      },
+      {
+        "source": "Mark Minervini - Trade Like a Stock Market Wizard (2013)",
+        "detail": "Advocates position sizes of 15-25% for highest-conviction positions, with 8% maximum loss rule per position (cut losers quickly). Never more than 4-5 positions at full size. Emphasizes that position sizing is the primary risk management tool."
+      },
+      {
+        "source": "William O'Neil (IBD/CANSLIM)",
+        "detail": "Recommended 4-5 stock concentrated portfolio for individual investors, with maximum 25% per position, and strict sell rules (7-8% stop loss from entry). Key insight: concentration is only safe with rigid sell discipline."
+      },
+      {
+        "source": "AQR Capital Management - Cliff Asness",
+        "detail": "Asness (2014) 'Diversification: A Free Lunch Not Enough People Eat' argues concentration is only justified when information ratio is very high (>0.5), which is rare even among top managers. AQR's research notes that concentrated portfolios (fewer than 20 holdings) have significantly wider dispersion of outcomes. For factor-based strategies, they recommend 50-200 holdings to reliably capture factor premiums."
+      },
+      {
+        "source": "Ed Thorp - A Man for All Markets (2017)",
+        "detail": "Advocates Kelly Criterion-based sizing. For a 5-stock portfolio with 55% win rate and 2:1 payoff, full Kelly suggests approximately 15% per position. Recommends half-Kelly or quarter-Kelly in practice due to estimation uncertainty."
+      },
+      {
+        "source": "Peter Lynch - One Up on Wall Street (1989)",
+        "detail": "Advocated for individual investors holding 3-10 stocks they understand deeply, rather than over-diversifying into businesses they cannot monitor. Key caveat: Lynch managed Magellan with 1,000+ holdings -- his advice for retail differed from his professional practice."
+      },
+      {
+        "source": "Andrew Berkin, Larry Swedroe - Your Complete Guide to Factor-Based Investing (2016)",
+        "detail": "Argue that for systematic factor strategies, you need at least 30-50 holdings to reliably capture the factor premium and avoid idiosyncratic risk dominating the signal. With only 5 stocks, factor exposure is noisy and any given year's outcome is dominated by stock-specific events rather than the factor signal."
+      }
+    ],
+    "backtest_results": [
+      {
+        "description": "Greenblatt Magic Formula backtests (1988-2004): concentration vs diversification",
+        "results": "5-stock portfolios had average annual returns of ~19.5% but standard deviation of ~35% and worst single year of approximately -25%. 10-stock portfolios: ~18.5% return, ~26% standard deviation. 20-stock portfolios: ~17.8% return, ~21% standard deviation. 30-stock portfolios: ~17% return, ~18% standard deviation and worst year of approximately -15%. The incremental return from extreme concentration (5 vs 30 stocks) was only ~2.5% but nearly doubled the volatility."
+      },
+      {
+        "description": "Evans & Archer diversification curve (1958-1967 NYSE data)",
+        "results": "1-stock portfolio: average std dev 21.2%. 2 stocks: ~16.5%. 4 stocks: ~14.0%. 8 stocks: ~12.5%. 16 stocks: ~11.5%. 32 stocks: ~11.0%. Market: ~10.5%. The marginal benefit of each additional stock declines exponentially, with most benefit captured by 8-10 stocks."
+      },
+      {
+        "description": "Cohen, Polk, Silli (Best Ideas) performance attribution (1984-2007)",
+        "results": "Managers' single best idea outperformed the market by 1.6% per quarter (6.4% annualized). Portfolio of top 2 ideas: ~5% annualized excess. Top 5 ideas: ~3-4% annualized excess. The more holdings included, the more the alpha was diluted toward the fund's actual (mediocre) performance. This directly supports concentrating capital in the highest-conviction picks."
+      },
+      {
+        "description": "Tracking error by number of holdings (S&P 500 universe)",
+        "results": "Random 5-stock portfolio: annualized tracking error ~18-22% vs S&P 500. 10 stocks: ~12-15%. 20 stocks: ~7-10%. 30 stocks: ~6-8%. 50 stocks: ~4-5%. 100 stocks: ~2-3%. For a personal investor not measured against a benchmark, tracking error is less relevant than absolute drawdown risk."
+      },
+      {
+        "description": "Worst-case analysis for 5-stock portfolios with 15% stop losses",
+        "results": "With 20% per position and a 15% stop, a simultaneous stop-out on all 5 positions creates a 15% portfolio drawdown. Historical probability of all 5 S&P 500 stocks from different sectors hitting 15% stops simultaneously (outside a broad market crash) is very low. In a broad market crash (2008, 2020), essentially all stocks fall together, and stops of 15% would be triggered on most positions within days, producing a ~12-15% portfolio drawdown before stops execute. This is survivable for a personal investor."
+      }
+    ],
+    "implementation_pitfalls": [
+      {
+        "pitfall": "Correlation underestimation in crises",
+        "detail": "In market stress, correlations spike. A 5-stock portfolio that appears sector-diversified in normal markets can behave like a 2-3 stock portfolio in a crisis. The 2008 crisis saw average pairwise S&P 500 correlations rise from ~0.3 to ~0.7. During COVID (March 2020), correlations exceeded 0.85. Sector diversification alone does not protect against systemic events."
+      },
+      {
+        "pitfall": "Hidden factor concentration",
+        "detail": "If the scoring model simultaneously favors momentum and value, or if all top stocks share exposure to the same macro factor (e.g., interest rate sensitivity, dollar strength), the portfolio has hidden concentration risk beyond what sector labels reveal. Consider monitoring factor exposures (beta, size, value, momentum, quality) across the portfolio."
+      },
+      {
+        "pitfall": "Rebalancing costs and tax drag",
+        "detail": "Weekly scoring with weekly rebalancing can generate significant turnover. Each position change incurs transaction costs and potential short-term capital gains. Consider requiring a stock to drop out of the top 10 (not just top 5) before replacing it, and holding positions for at least 30 days to allow short-term tax lot management."
+      },
+      {
+        "pitfall": "Overconcentration in a single position after appreciation",
+        "detail": "If one position appreciates significantly (e.g., from 20% to 35% of portfolio), the portfolio becomes more concentrated without any new decision. Implement a drift threshold: rebalance if any position exceeds 30% of portfolio. However, be cautious about rebalancing winners too aggressively, as this cuts winning positions -- the trailing stop system already handles downside management."
+      },
+      {
+        "pitfall": "Psychological difficulty of concentrated losses",
+        "detail": "A 5-stock portfolio with a 25% position hitting a 15% stop results in a 3.75% portfolio loss from a single stock. Two positions stopping out simultaneously creates a 6-7% portfolio drawdown. While financially manageable, the psychological impact of seeing a large absolute dollar loss from a single position can lead to emotional decision-making. Pre-commit to the stop rules."
+      },
+      {
+        "pitfall": "Survivorship bias in backtests supporting concentration",
+        "detail": "Most academic studies showing concentrated portfolios outperforming use survivorship-bias-free databases, but practitioner backtests (including some of Greenblatt's popularized results) may not fully account for delisted stocks. Be cautious extrapolating results."
+      },
+      {
+        "pitfall": "The system selects from S&P 500 only, which limits tail risk",
+        "detail": "Unlike small-cap or all-cap universes, S&P 500 stocks rarely go to zero. The worst-case single-stock loss for an S&P 500 component is typically 50-70% over a year (excluding fraud like Enron/WorldCom). The 15% stop loss system truncates this risk substantially. This makes 5-stock concentration from the S&P 500 considerably safer than 5-stock concentration from an all-cap universe."
+      }
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://doi.org/10.2307/2330969 - Evans & Archer (1968) in Journal of Finance",
+      "https://doi.org/10.2307/2331014 - Statman (1987) in Journal of Financial and Quantitative Analysis",
+      "https://doi.org/10.1111/j.1540-6261.2005.00785.x - Kacperczyk, Sialm, Zheng (2005) Industry Concentration",
+      "https://doi.org/10.1093/rfs/hhp057 - Cremers & Petajisto (2009) Active Share",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1364827 - Cohen, Polk, Silli (2010) Best Ideas",
+      "https://doi.org/10.1086/295349 - Fisher & Lorie (1970) Variability of Returns",
+      "https://doi.org/10.2469/faj.v30.n4.48 - Solnik (1974) International Diversification",
+      "https://doi.org/10.1093/rfs/hhp063 - DeMiguel, Garlappi, Uppal (2009) Optimal vs Naive Diversification",
+      "https://doi.org/10.1111/1540-6261.00421 - Campbell, Lettau, Malkiel, Xu (2001) Idiosyncratic Risk"
+    ],
+    "practitioner_urls": [
+      "https://www.aqr.com/insights - AQR Capital Management research on diversification and concentration",
+      "[uncertain] https://greenblattinvestors.com - Joel Greenblatt Magic Formula research",
+      "https://www.investopedia.com/articles/stocks/11/illusion-of-diversification.asp - Overview of diversification limitations"
+    ]
+  },
+  "uncertain": [
+    "practitioner_urls",
+    "backtest_results"
+  ]
+}

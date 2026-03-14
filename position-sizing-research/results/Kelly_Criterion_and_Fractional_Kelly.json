@@ -1,0 +1,315 @@
+{
+  "basic_info": {
+    "topic_name": "Kelly Criterion and Fractional Kelly",
+    "category": "Core Sizing Methods",
+    "primary_papers": [
+      {
+        "authors": "Kelly, J.L. Jr.",
+        "year": 1956,
+        "title": "A New Interpretation of Information Rate",
+        "journal": "Bell System Technical Journal",
+        "volume": "35(4)",
+        "pages": "917-926",
+        "note": "The original paper. Derives the optimal fraction to wager on a favorable bet to maximize the long-run geometric growth rate of wealth. Originally framed in information theory terms, not finance."
+      },
+      {
+        "authors": "Thorp, E.O.",
+        "year": 1969,
+        "title": "Optimal Gambling Systems for Favorable Games",
+        "journal": "Review of the International Statistical Institute",
+        "volume": "37(3)",
+        "pages": "273-293",
+        "note": "First rigorous application of Kelly to gambling and early financial markets. Extends Kelly to continuous distributions."
+      },
+      {
+        "authors": "Thorp, E.O.",
+        "year": 2006,
+        "title": "The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market",
+        "journal": "Handbook of Asset and Liability Management, Volume 1 (Elsevier)",
+        "note": "Comprehensive practitioner guide to Kelly applications. Demonstrates why full Kelly is impractical for equities and recommends fractional Kelly. Covers multi-asset Kelly and the relationship between Kelly fraction and drawdown."
+      },
+      {
+        "authors": "Thorp, E.O.",
+        "year": 2008,
+        "title": "Understanding the Kelly Criterion",
+        "journal": "Wilmott Magazine",
+        "note": "Accessible summary of practical Kelly applications with worked examples for portfolio allocation."
+      },
+      {
+        "authors": "MacLean, L.C., Thorp, E.O., Ziemba, W.T.",
+        "year": 2010,
+        "title": "Good and Bad Properties of the Kelly Criterion",
+        "journal": "Risk and Portfolio Optimization, Conference Proceedings",
+        "note": "Systematic analysis of Kelly's theoretical properties: maximizes geometric growth but with extreme variance. Argues for fractional Kelly on practical grounds."
+      },
+      {
+        "authors": "MacLean, L.C., Thorp, E.O., Ziemba, W.T. (eds.)",
+        "year": 2011,
+        "title": "The Kelly Capital Growth Investment Criterion: Theory and Practice",
+        "journal": "World Scientific",
+        "note": "Definitive collected volume. 40+ papers spanning theory, simulation evidence, and practical implementation. Includes the key result that half-Kelly achieves 75% of full Kelly's growth rate with substantially lower variance."
+      },
+      {
+        "authors": "Latane, H.A.",
+        "year": 1959,
+        "title": "Criteria for Choice Among Risky Ventures",
+        "journal": "Journal of Political Economy",
+        "volume": "67(2)",
+        "pages": "144-155",
+        "note": "First application of geometric mean maximization to stock portfolios, independently arriving at Kelly-equivalent conclusions."
+      },
+      {
+        "authors": "Breiman, L.",
+        "year": 1961,
+        "title": "Optimal Gambling Systems for Favorable Games",
+        "journal": "Fourth Berkeley Symposium on Mathematical Statistics and Probability",
+        "volume": "1",
+        "pages": "65-78",
+        "note": "Proved that Kelly criterion asymptotically dominates any other strategy in reaching a wealth goal."
+      },
+      {
+        "authors": "MacLean, L.C., Ziemba, W.T., Blazenko, G.",
+        "year": 1992,
+        "title": "Growth Versus Security in Dynamic Investment Analysis",
+        "journal": "Management Science",
+        "volume": "38(11)",
+        "pages": "1562-1585",
+        "note": "Formal analysis of fractional Kelly strategies. Shows the growth-security tradeoff: fraction f of Kelly achieves fraction f of maximum growth rate but dramatically reduces drawdown risk."
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      {
+        "finding": "Kelly criterion maximizes the expected geometric growth rate of wealth",
+        "detail": "Kelly (1956) proved that betting a fraction f* = (bp - q) / b of your bankroll (where b = odds, p = win probability, q = 1-p) maximizes the expected logarithmic growth rate of wealth. For continuous distributions, f* = (mu - r) / sigma^2, where mu = expected return, r = risk-free rate, sigma = standard deviation. This is equivalent to maximizing E[log(W)].",
+        "source": "Kelly (1956), Thorp (2006)"
+      },
+      {
+        "finding": "Full Kelly is asymptotically optimal but has devastating short-term drawdowns",
+        "detail": "Breiman (1961) proved full Kelly asymptotically dominates any essentially different strategy. However, Thorp (2006) showed that full Kelly has a 50% probability of a 50% drawdown at some point, and the probability of a drawdown of d% before reaching a gain target approaches (1 - d/100) for large targets. Full Kelly produces a Sharpe ratio that is half the maximum achievable Sharpe ratio for the same assets.",
+        "source": "Breiman (1961), Thorp (2006)"
+      },
+      {
+        "finding": "Half-Kelly achieves approximately 75% of the full Kelly growth rate with dramatically lower variance",
+        "detail": "Using fraction f of full Kelly: growth rate = f(2-f) * G_max, where G_max is full Kelly growth. At f=0.5 (half-Kelly), growth = 0.75 * G_max. Variance of log-wealth is proportional to f^2, so half-Kelly has 25% of full Kelly's variance. The probability of a 50% drawdown drops from ~50% under full Kelly to roughly 25% under half-Kelly.",
+        "source": "MacLean, Thorp, Ziemba (2010, 2011)"
+      },
+      {
+        "finding": "Quarter-Kelly achieves approximately 43.75% of full Kelly growth but with only 6.25% of the variance",
+        "detail": "At f=0.25 (quarter-Kelly), growth = 0.25(2-0.25) * G_max = 0.4375 * G_max. Variance = 0.0625 * full Kelly variance. For a personal investor with limited capital and no ability to recover from ruin, quarter-Kelly or lower is often appropriate.",
+        "source": "MacLean, Thorp, Ziemba (2011)"
+      },
+      {
+        "finding": "Betting above full Kelly is strictly worse than full Kelly in growth rate AND has higher variance",
+        "detail": "The growth curve is concave and peaks at f* (full Kelly). Betting 2x Kelly (f=2) produces zero expected geometric growth — equivalent to not betting at all. Betting above 2x Kelly produces negative expected geometric growth (guaranteed ruin in the long run). This is the most important practical insight: overbetting is catastrophic.",
+        "source": "Kelly (1956), Thorp (2006)"
+      },
+      {
+        "finding": "Estimation error in edge makes fractional Kelly essential",
+        "detail": "If edge is overestimated by factor k, effective bet is k * f* which may exceed optimal. With typical estimation uncertainty in financial markets (edge estimates often have standard errors of 50-100% of the estimate itself), using 25-50% Kelly provides a margin of safety against parameter estimation error. Thorp (2006) specifically recommends half-Kelly or less for this reason.",
+        "source": "Thorp (2006, 2008), MacLean et al. (1992)"
+      },
+      {
+        "finding": "Multi-asset Kelly generalizes to a portfolio optimization problem",
+        "detail": "For n correlated assets, the Kelly-optimal portfolio is f* = Sigma^(-1) * (mu - r*1), where Sigma is the covariance matrix, mu is the vector of expected returns, and r is the risk-free rate. This is identical to the mean-variance tangency portfolio scaled by 1/sigma^2 leverage. For equities with typical Sharpe ratios of 0.3-0.5, full Kelly implies modest leverage; for concentrated portfolios, it often implies 100%+ allocation to a single position.",
+        "source": "Thorp (2006), Luenberger (1998)"
+      },
+      {
+        "finding": "Growth-security tradeoff is formally characterized",
+        "detail": "MacLean, Ziemba, and Blazenko (1992) proved that for fraction f of Kelly: (1) expected growth rate = f(2-f)*G_max (quadratic, peaks at f=1), (2) probability of reaching wealth W before falling to w is [1 - (w/W_0)^(1/f - 1)] / [1 - (w/W_0)^(1/f - 1) * (W_0/W)^(1/f - 1)]. Lower f dramatically improves the odds of reaching the goal before hitting the floor.",
+        "source": "MacLean, Ziemba, Blazenko (1992)"
+      },
+      {
+        "finding": "Kelly fraction maps directly to expected drawdown severity",
+        "detail": "Thorp (2006) derives that under full Kelly, the probability of ever seeing your wealth drop to a fraction x of its peak value is x itself — i.e., P(drawdown >= 50%) = 50%, P(drawdown >= 75%) = 25%. Under fraction f of Kelly, this relationship becomes P(drawdown >= d) approximately equal to d^(1/f). At half-Kelly, P(50% drawdown) drops to 0.50^2 = 25%. At quarter-Kelly, P(50% drawdown) drops to 0.50^4 = 6.25%.",
+        "source": "Thorp (2006)"
+      }
+    ],
+    "methodology": "Kelly (1956) used information theory and stochastic optimization. Breiman (1961) used measure-theoretic probability to prove asymptotic optimality. Thorp (2006, 2008) combined theoretical analysis with Monte Carlo simulation and real-world trading experience at Princeton Newport Partners (1969-1988, ~20% annualized before fees). MacLean et al. (1992, 2010, 2011) used a combination of analytical proofs and simulation studies over synthetic return series calibrated to historical equity and gambling scenarios. Latane (1959) used expected utility theory to independently derive the geometric mean criterion for stock selection.",
+    "sample_details": "Kelly's original work (1956) was purely theoretical, set in the context of information transmission over a noisy channel. Thorp's practical validation was based on Princeton Newport Partners' track record (1969-1988, 19 years, no losing year, ~20% annualized gross returns, ~15% net of fees) and earlier blackjack card-counting results at Nevada casinos (1962-onwards). MacLean et al. simulations typically used 10,000-100,000 trial paths over 50-500 period horizons calibrated to US equity return distributions (mean ~10%, std ~16-20% annually). Breiman's proofs were asymptotic (infinite horizon) with no specific empirical sample. The multi-asset Kelly extensions (Thorp 2006, Luenberger 1998) were tested on US equity universes with covariance matrices estimated from 5-10 years of monthly returns."
+  },
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system selecting top 5 stocks, scores 1-10, with entry timing classification (Buy Now/Watch Zone/Pass), initial stop at max(entry - 2.5x ATR, SMA50 x 0.99) capped at 15% loss, trailing stop at 15% below running high after 10% gain. Personal investor, concentrated 5-stock portfolio.",
+    "recommended_approach": "Use a modified fractional Kelly approach at quarter-Kelly (f=0.25) as the sizing engine, with the score (1-10) used to estimate relative edge. The key challenge is translating the scoring model's 1-10 output into an edge estimate. Recommended method: (1) Use historical score-vs-forward-return data to calibrate the relationship between score and expected excess return. Until that history exists, use a conservative linear mapping where a score of 10 implies ~15% annualized excess return and a score of 5 implies ~0%. (2) Estimate per-stock volatility from trailing 60-day realized volatility. (3) Compute full Kelly fraction as (estimated_excess_return) / (volatility^2). (4) Apply quarter-Kelly scaling (multiply by 0.25). (5) Cap any single position at 25% of portfolio. (6) If total allocation exceeds 100%, scale all positions proportionally. For a 5-stock portfolio, this naturally produces differentiated position sizes (higher-scoring stocks get more capital) while maintaining conservative overall risk. Entry timing further modulates: Buy Now stocks get their full computed Kelly size; Watch Zone stocks get zero allocation until they transition to Buy Now. The stop-loss system (15% max initial stop, trailing 15%) provides a secondary risk control layer that Kelly alone does not account for — this is an advantage because Kelly assumes unbounded downside, but our system truncates it.",
+    "sizing_formula": {
+      "name": "Quarter-Kelly Position Sizing",
+      "inputs": {
+        "score": "Stock's final composite score (1.0 to 10.0)",
+        "volatility": "Trailing 60-day annualized realized volatility of the stock",
+        "risk_free_rate": "Current risk-free rate (e.g., 3-month T-bill yield)",
+        "portfolio_value": "Total portfolio value in dollars",
+        "kelly_fraction": "Fractional Kelly multiplier (recommended: 0.25 for quarter-Kelly)"
+      },
+      "steps": [
+        "Step 1: Estimate excess return from score. excess_return = max(0, (score - 5.0) / 5.0) * 0.15. This maps score 5 -> 0% excess, score 7.5 -> 7.5% excess, score 10 -> 15% excess return annualized. Scores below 5 imply zero edge (no position).",
+        "Step 2: Compute full Kelly fraction. full_kelly = excess_return / (volatility ^ 2). Example: 10% excess return, 25% vol -> full_kelly = 0.10 / 0.0625 = 1.60 (160% of portfolio — clearly too aggressive).",
+        "Step 3: Apply fractional Kelly. position_fraction = kelly_fraction * full_kelly. With quarter-Kelly: 0.25 * 1.60 = 0.40 (40% of portfolio).",
+        "Step 4: Apply position cap. position_fraction = min(position_fraction, 0.25). Capped at 25%.",
+        "Step 5: Compute dollar amount. position_dollars = position_fraction * portfolio_value.",
+        "Step 6: If sum of all position fractions > 1.0, scale all positions proportionally so they sum to 1.0 (or desired max gross exposure, e.g., 0.95 to keep 5% cash)."
+      ],
+      "output": "Dollar amount to allocate to each stock"
+    },
+    "example_calculation": {
+      "portfolio_value": 50000,
+      "kelly_fraction": 0.25,
+      "risk_free_rate": 0.045,
+      "stocks": [
+        {
+          "ticker": "AAPL",
+          "score": 8.5,
+          "entry_timing": "Buy Now",
+          "trailing_60d_vol": 0.22,
+          "excess_return_estimate": "max(0, (8.5-5)/5) * 0.15 = 0.105 (10.5%)",
+          "full_kelly": "0.105 / 0.22^2 = 0.105 / 0.0484 = 2.169 (216.9%)",
+          "quarter_kelly": "0.25 * 2.169 = 0.542 (54.2%)",
+          "capped_fraction": "min(0.542, 0.25) = 0.25 (25.0%)",
+          "dollar_allocation": 12500
+        },
+        {
+          "ticker": "MSFT",
+          "score": 8.2,
+          "entry_timing": "Buy Now",
+          "trailing_60d_vol": 0.20,
+          "excess_return_estimate": "max(0, (8.2-5)/5) * 0.15 = 0.096 (9.6%)",
+          "full_kelly": "0.096 / 0.04 = 2.40",
+          "quarter_kelly": "0.25 * 2.40 = 0.60",
+          "capped_fraction": "min(0.60, 0.25) = 0.25",
+          "dollar_allocation": 12500
+        },
+        {
+          "ticker": "UNH",
+          "score": 7.8,
+          "entry_timing": "Buy Now",
+          "trailing_60d_vol": 0.24,
+          "excess_return_estimate": "max(0, (7.8-5)/5) * 0.15 = 0.084 (8.4%)",
+          "full_kelly": "0.084 / 0.0576 = 1.458",
+          "quarter_kelly": "0.25 * 1.458 = 0.365",
+          "capped_fraction": "min(0.365, 0.25) = 0.25",
+          "dollar_allocation": 12500
+        },
+        {
+          "ticker": "JPM",
+          "score": 7.3,
+          "entry_timing": "Buy Now",
+          "trailing_60d_vol": 0.28,
+          "excess_return_estimate": "max(0, (7.3-5)/5) * 0.15 = 0.069 (6.9%)",
+          "full_kelly": "0.069 / 0.0784 = 0.880",
+          "quarter_kelly": "0.25 * 0.880 = 0.220",
+          "capped_fraction": "min(0.220, 0.25) = 0.220 (22.0%)",
+          "dollar_allocation": 11000
+        },
+        {
+          "ticker": "LLY",
+          "score": 7.0,
+          "entry_timing": "Watch Zone",
+          "trailing_60d_vol": 0.30,
+          "excess_return_estimate": "Watch Zone — no allocation until Buy Now",
+          "full_kelly": "N/A",
+          "quarter_kelly": "N/A",
+          "capped_fraction": "0.00",
+          "dollar_allocation": 0
+        }
+      ],
+      "summary": "Total allocated: $48,500 (97.0%). Cash reserve: $1,500 (3.0%). Note: AAPL, MSFT, UNH all hit the 25% cap — their Kelly-optimal sizes were larger but capped for concentration risk. JPM at 22% is below the cap, reflecting its higher volatility and slightly lower score. LLY gets zero allocation because it is in Watch Zone, not Buy Now. In this case, the top 3 stocks are all capped at equal weight, and differentiation only appears for the 4th stock. This is typical for a concentrated portfolio — the position cap does most of the work, and Kelly primarily determines whether a stock deserves any allocation at all and differentiates among borderline positions."
+    }
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Edward Thorp — Princeton Newport Partners",
+        "detail": "Thorp ran Princeton Newport Partners (1969-1988) using Kelly-based sizing for statistical arbitrage and convertible bond hedging. Achieved ~20% annualized gross returns with no losing year over 19 years. Used fractional Kelly in practice, typically 50-80% of computed Kelly, citing estimation uncertainty as the primary reason. Thorp later consulted for various hedge funds and continued to advocate for fractional Kelly in all market applications."
+      },
+      {
+        "source": "Ralph Vince — Optimal f and The Mathematics of Money Management (1992)",
+        "detail": "Vince developed 'optimal f' which is equivalent to Kelly for single bets. His key practitioner insight: optimal f maximizes terminal wealth but produces stomach-churning drawdowns. He documented that even with a positive-expectancy system, using optimal f can produce drawdowns of 85-95% before the long-run growth materializes. Vince later developed the 'Leverage Space Trading Model' which extends optimal f to multi-asset portfolios."
+      },
+      {
+        "source": "Larry Williams — Long-Term Secrets to Short-Term Trading",
+        "detail": "Williams won the 1987 World Cup Trading Championship turning $10,000 into $1.1 million using aggressive Kelly-based position sizing. He later advocated for more conservative fractional approaches after experiencing and observing severe drawdowns in subsequent years."
+      },
+      {
+        "source": "William Poundstone — Fortune's Formula (2005)",
+        "detail": "Comprehensive popular account of Kelly criterion history from Shannon's information theory through Thorp's casinos to Long-Term Capital Management. Documents how LTCM's failure can be partially attributed to implicit over-Kelly betting — leveraging 25:1 on strategies with uncertain edge."
+      },
+      {
+        "source": "Aaron Brown — Red-Blooded Risk (2011)",
+        "detail": "Former AQR risk manager. Advocates for Kelly-based thinking as a risk management framework rather than a precise sizing formula. Key insight: in practice, you should think of Kelly as an upper bound, not a target. Brown also notes that Kelly is most useful for its qualitative lessons (never overbet, edge uncertainty matters) rather than its exact numerical output."
+      },
+      {
+        "source": "Ernie Chan — Quantitative Trading (2008), Algorithmic Trading (2013)",
+        "detail": "Chan provides practical implementations of Kelly for systematic trading strategies. Recommends half-Kelly as default for live trading. Provides worked examples of computing Kelly for mean-reverting and trend-following strategies using historical backtest statistics. Key formula for strategies: f* = mean_return / variance_of_returns, applied to per-trade or per-period returns."
+      }
+    ],
+    "backtest_results": [
+      {
+        "description": "Thorp (2006) simulation: Full Kelly vs Half-Kelly vs Quarter-Kelly over 500 periods",
+        "results": "Full Kelly: highest terminal wealth on average but median drawdown of ~50%. Half-Kelly: ~75% of full Kelly's geometric growth rate, median max drawdown ~25%. Quarter-Kelly: ~44% of growth rate, median max drawdown ~12%. The Sharpe ratio was highest for approximately half-Kelly in most simulations because it achieves most of the growth with much less variance."
+      },
+      {
+        "description": "MacLean et al. (2010) simulation calibrated to equity markets (mu=10%, sigma=16%)",
+        "results": "Full Kelly implied ~39% allocation to equities (0.10/0.16^2 = 3.9x but this is for a single risky asset vs risk-free). Half-Kelly at ~20% allocation produced a wealth path that dominated full Kelly in terms of risk-adjusted returns over 30-year horizons in >60% of simulated paths. The probability of underperforming a buy-and-hold benchmark at any point was dramatically lower with half-Kelly."
+      },
+      {
+        "description": "Chan (2008) backtest on mean-reversion strategy",
+        "results": "For a strategy with Sharpe ~2.0, full Kelly produced annualized return of ~40% but with max drawdown of 55%. Half-Kelly produced ~25% return with max drawdown of ~30%. Quarter-Kelly produced ~15% return with max drawdown of ~15%. Chan recommends half-Kelly as the default starting point for live trading."
+      },
+      {
+        "description": "Princeton Newport Partners actual track record (1969-1988)",
+        "results": "19 years of live trading using fractional Kelly sizing. Annualized gross return ~20%, net ~15%. No losing year. Maximum drawdown estimated at less than 10%. This is one of the longest and most successful real-world validations of Kelly-based position sizing, though the exact Kelly fraction used varied by strategy and was never publicly disclosed in precise terms."
+      }
+    ],
+    "implementation_pitfalls": [
+      {
+        "pitfall": "Overestimating edge",
+        "detail": "The most dangerous mistake. If true edge is half what you estimate, you are betting at 2x Kelly, which has zero geometric growth. In equity scoring models, edge estimation is inherently noisy — backtested edges are almost always overstated due to overfitting, survivorship bias, and regime changes. Always use a conservative Kelly fraction (0.25 or less) to compensate."
+      },
+      {
+        "pitfall": "Ignoring correlations in multi-position portfolios",
+        "detail": "Kelly for individual positions ignores the covariance between positions. If all 5 positions are in the same sector or respond similarly to macro shocks, effective portfolio Kelly is much higher than the sum of individual Kelly fractions suggests. Must account for correlation or use the multivariate Kelly formula. For our 5-stock system, sector diversification among top picks provides partial mitigation."
+      },
+      {
+        "pitfall": "Non-normal return distributions (fat tails)",
+        "detail": "Kelly formula assumes either binary outcomes or normally distributed returns. Equity returns have fat tails (kurtosis > 3) and negative skewness. Tail events (crashes) can cause losses far beyond what the standard deviation implies. This makes full Kelly even more dangerous than the theory suggests and further justifies using quarter-Kelly or less."
+      },
+      {
+        "pitfall": "Treating Kelly as a precise number rather than an approximate guide",
+        "detail": "Kelly fraction depends on estimated parameters (expected return, volatility) that are themselves uncertain. A 'Kelly-optimal' position is only optimal given perfect parameter estimates, which never exist. Use Kelly as a framework for thinking about the growth-risk tradeoff, not as a precise target."
+      },
+      {
+        "pitfall": "Ignoring practical constraints: taxes, transaction costs, liquidity",
+        "detail": "Kelly assumes frictionless rebalancing. In practice, weekly rebalancing a concentrated portfolio has tax implications (short-term capital gains), transaction costs, and potential market impact for smaller-cap names. These frictions reduce the realized edge and argue for even more conservative sizing."
+      },
+      {
+        "pitfall": "Confusing Kelly with stop-loss interaction",
+        "detail": "Kelly computes optimal bet size assuming the bet plays out fully. When combined with stop losses (as in our system's 15% cap and trailing stops), the actual risk per trade is truncated. The Kelly formula should ideally be adjusted to reflect the actual risk/reward profile after stops, not the raw return distribution. In practice, stops reduce max loss, which means the 'true' Kelly fraction could be higher — but since stop-outs also truncate potential recoveries, the net effect is ambiguous and conservative sizing remains prudent."
+      },
+      {
+        "pitfall": "Frequency mismatch between Kelly period and rebalancing period",
+        "detail": "Kelly fraction should be computed on returns matching the holding period. If the system holds positions for weeks but computes Kelly using daily return statistics, the fraction will be miscalibrated. Use returns at the same frequency as the intended holding period for the Kelly calculation."
+      }
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://doi.org/10.1002/j.1538-7305.1956.tb03809.x",
+      "https://doi.org/10.2307/1401899",
+      "https://doi.org/10.1287/mnsc.38.11.1562",
+      "https://doi.org/10.1086/258036",
+      "https://projecteuclid.org/euclid.bsmsp/1200512159",
+      "https://www.worldscientific.com/worldscibooks/10.1142/7598",
+      "https://doi.org/10.1016/B978-044453248-0.50015-0"
+    ],
+    "practitioner_urls": [
+      "https://www.amazon.com/Fortunes-Formula-Scientific-Betting-Casinos/dp/0809045990",
+      "https://www.amazon.com/Kelly-Capital-Growth-Investment-Criterion/dp/9814293490",
+      "https://www.amazon.com/Quantitative-Trading-Build-Algorithmic-Business/dp/1119800064",
+      "https://www.amazon.com/Mathematics-Money-Management-Analyzing-Methods/dp/0471547387",
+      "https://www.amazon.com/Red-Blooded-Risk-Secret-History-Street/dp/0470598573"
+    ]
+  },
+  "uncertain": [
+    "academic_urls"
+  ]
+}

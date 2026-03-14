@@ -1,0 +1,295 @@
+{
+  "basic_info": {
+    "topic_name": "Scaling In and Dollar-Cost Averaging",
+    "category": "Implementation",
+    "primary_papers": [
+      {
+        "authors": "Shtekhman, A., Taber, C., Zilbering, Y.",
+        "year": 2012,
+        "title": "Dollar-Cost Averaging Just Means Taking Risk Later",
+        "publisher": "Vanguard Research",
+        "note": "The landmark Vanguard study. Compared lump sum investing (LSI) vs dollar-cost averaging (DCA) across US, UK, and Australian markets over rolling 10-year periods from 1926-2011. Found LSI outperformed DCA approximately 67% of the time for a 60/40 portfolio, with an average outperformance of about 2.3% over the 12-month DCA window. Concluded that DCA is essentially a risk-reduction strategy that sacrifices expected return."
+      },
+      {
+        "authors": "Constantinides, G.M.",
+        "year": 1979,
+        "title": "A Note on the Suboptimality of Dollar-Cost Averaging as an Investment Policy",
+        "journal": "Journal of Financial and Quantitative Analysis",
+        "volume": "14(2)",
+        "pages": "443-450",
+        "note": "First rigorous academic proof that DCA is suboptimal for a risk-averse expected utility maximizer. Shows that DCA is dominated by a strategy that invests the optimal fraction immediately. The key insight: DCA changes your risk exposure over time in a way that does not match any rational utility function."
+      },
+      {
+        "authors": "Brennan, M.J., Li, F., Torous, W.N.",
+        "year": 2005,
+        "title": "Dollar Cost Averaging",
+        "journal": "Review of Finance",
+        "volume": "9(4)",
+        "pages": "509-535",
+        "note": "Extends Constantinides' analysis with time-varying expected returns. Even with predictable returns, DCA remains suboptimal. However, shows that the magnitude of DCA's suboptimality depends on the equity premium and investor risk aversion — for highly risk-averse investors, the cost of DCA is small."
+      },
+      {
+        "authors": "Rozeff, M.S.",
+        "year": 1994,
+        "title": "Lump-Sum Investing versus Dollar-Averaging",
+        "journal": "Journal of Portfolio Management",
+        "volume": "20(2)",
+        "pages": "45-50",
+        "note": "Empirical comparison using US stock data 1926-1990. Confirms lump sum superiority in most periods. Key contribution: identifies the specific market conditions where DCA outperforms — periods of declining markets following the investment decision. DCA is essentially a bet on mean reversion from current levels."
+      },
+      {
+        "authors": "Statman, M.",
+        "year": 1995,
+        "title": "A Behavioral Framework for Dollar-Cost Averaging",
+        "journal": "Journal of Portfolio Management",
+        "volume": "22(1)",
+        "pages": "70-78",
+        "note": "Behavioral finance perspective on DCA. Argues DCA persists because it addresses regret aversion — the pain of investing a lump sum right before a downturn is psychologically devastating. DCA is suboptimal in expectation but may be optimal for an investor whose utility function includes regret."
+      },
+      {
+        "authors": "Leggio, K.B., Lien, D.",
+        "year": 2003,
+        "title": "Comparing Alternative Investment Strategies Using Risk-Adjusted Performance Measures",
+        "journal": "Journal of Financial Planning",
+        "volume": "16(1)",
+        "pages": "82-86",
+        "note": "Compares DCA, value averaging, and lump sum using downside risk metrics (Sortino ratio). Finds that while lump sum has higher expected return, DCA and value averaging have superior Sortino ratios, suggesting they may be preferred by investors who weight downside risk heavily."
+      },
+      {
+        "authors": "Marshall, P.S.",
+        "year": 2000,
+        "title": "A Statistical Comparison of Value Averaging vs. Dollar Cost Averaging and Random Investment Techniques",
+        "journal": "Journal of Financial and Strategic Decisions",
+        "volume": "13(1)",
+        "pages": "87-99",
+        "note": "Introduces value averaging (Edleson 1988) as an alternative to DCA. Value averaging adjusts contributions to hit a target portfolio value path, effectively buying more when prices are low and less when high. Found value averaging outperformed DCA but still generally underperformed lump sum."
+      },
+      {
+        "authors": "Hayley, S.",
+        "year": 2012,
+        "title": "Value Averaging and the Automated Bias of Performance Measures",
+        "journal": "Cass Business School Working Paper",
+        "note": "Critical analysis of value averaging showing that its apparent outperformance is partly an artifact of comparing IRR with time-weighted returns. When properly measured, the advantage over DCA is smaller than commonly reported."
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      {
+        "finding": "Lump sum investing outperforms dollar-cost averaging approximately two-thirds of the time",
+        "detail": "The Vanguard (2012) study analyzed rolling periods across US (1926-2011), UK (1976-2011), and Australian (1984-2011) markets. For a 60/40 portfolio with a 12-month DCA window, LSI outperformed DCA 67% of the time in the US, 66% in the UK, and 68% in Australia. The average outperformance was approximately 2.3% (US), 2.2% (UK), and 1.3% (Australia) over the 12-month period. For 100% equity allocations, LSI outperformance was even stronger at approximately 67-74% of periods.",
+        "source": "Shtekhman, Taber, Zilbering (2012), Vanguard Research"
+      },
+      {
+        "finding": "DCA is mathematically suboptimal for any rational utility function",
+        "detail": "Constantinides (1979) proved that for any concave utility function (i.e., any risk-averse investor), there exists a static strategy that dominates DCA. DCA involves holding cash in early periods and being fully invested later — the time-varying risk exposure does not correspond to any rational preference. The only way to justify DCA is if the investor's risk aversion is itself time-varying (decreasing over the investment horizon), which is not a standard assumption.",
+        "source": "Constantinides (1979)"
+      },
+      {
+        "finding": "DCA's underperformance is driven by the equity risk premium — time out of market costs expected return",
+        "detail": "Because equity markets have positive expected returns (the equity risk premium), cash held during the DCA period earns less than the expected equity return. The longer the DCA window, the more expected return is sacrificed. Brennan, Li, and Torous (2005) showed that even with time-varying expected returns and predictability, DCA remains suboptimal because the cost of holding cash during the averaging period exceeds the benefit of any market timing effect.",
+        "source": "Brennan, Li, Torous (2005), Rozeff (1994)"
+      },
+      {
+        "finding": "DCA outperforms lump sum specifically in declining markets — it is an implicit market timing bet",
+        "detail": "In the ~33% of periods where DCA outperformed LSI, markets experienced significant declines in the months following the initial investment date. DCA is effectively a bet that the market will decline from current levels — averaging in at lower prices. Rozeff (1994) showed this explicitly: DCA outperforms when the investor happens to start investing near a local peak. But since markets trend upward more often than not, this bet loses more often than it wins.",
+        "source": "Rozeff (1994), Vanguard (2012)"
+      },
+      {
+        "finding": "DCA reduces portfolio volatility and maximum drawdown during the averaging period",
+        "detail": "The Vanguard study found that DCA portfolios had lower volatility (standard deviation) and smaller maximum drawdowns during the investment period compared to LSI. For the 60/40 portfolio, DCA reduced the worst-case outcome by approximately 2-3 percentage points. This is the core trade-off: DCA sacrifices expected return in exchange for reduced downside variance, particularly in the near term.",
+        "source": "Vanguard (2012), Leggio and Lien (2003)"
+      },
+      {
+        "finding": "Behavioral benefits of DCA (regret avoidance) may justify its use despite mathematical suboptimality",
+        "detail": "Statman (1995) argued that DCA is 'optimal' for investors who experience regret asymmetrically — the pain of investing everything at a market peak is psychologically much worse than the regret of missing gains by averaging in slowly. If regret aversion causes investors to avoid investing at all (keeping money in cash indefinitely), then DCA is strictly better than the behavioral alternative of paralysis. DCA as a commitment device to get money invested is better than the psychological alternative of never investing.",
+        "source": "Statman (1995)"
+      },
+      {
+        "finding": "Value averaging outperforms DCA but not lump sum, and its advantage is partly measurement artifact",
+        "detail": "Value averaging (Edleson 1988) — where you invest more when prices fall and less when they rise to maintain a target growth path — outperformed simple DCA in Marshall (2000) by 0.2-1.5% per year. However, Hayley (2012) showed that much of value averaging's apparent outperformance disappears when using time-weighted returns instead of IRR, because value averaging systematically allocates more capital during downturns (which inflates IRR).",
+        "source": "Marshall (2000), Hayley (2012)"
+      },
+      {
+        "finding": "Scaling in (partial position entry) has no formal academic literature as a distinct strategy",
+        "detail": "Academic literature treats DCA and lump sum as the two polar cases. 'Scaling in' — entering a partial position and adding on confirmation — is a practitioner concept that lacks dedicated academic study. It can be decomposed into: (1) an initial lump sum of the partial position, plus (2) a conditional DCA of the remainder based on a signal. The expected return impact depends entirely on the quality of the confirmation signal. If the signal has predictive value, scaling in can outperform; if it is noise, it is strictly worse than lump sum.",
+        "source": "No dedicated academic literature; analysis derived from DCA/LSI framework"
+      }
+    ],
+    "methodology": "Vanguard (2012) used historical simulation across rolling periods, comparing terminal wealth from immediate lump sum investment vs systematic monthly investment over 6-month and 12-month windows. Constantinides (1979) used analytical optimization within the expected utility framework. Brennan et al. (2005) used a continuous-time model with predictable returns calibrated to historical US equity data. Rozeff (1994) used empirical analysis of US stock returns 1926-1990 with bootstrap methods. Statman (1995) used behavioral finance theory (prospect theory, regret theory). Leggio and Lien (2003) used downside risk metrics (Sortino ratio, downside deviation) on historical US data.",
+    "sample_details": "Vanguard study: US data 1926-2011 (85 years), UK data 1976-2011 (35 years), Australia 1984-2011 (27 years). Used 60/40 stock/bond and 100/0 allocations. Rozeff: US stocks 1926-1990 (64 years) using CRSP data. Constantinides and Brennan et al.: theoretical/analytical, calibrated to US equity premium of approximately 6-8% and equity volatility of approximately 16-20%."
+  },
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system selecting top 5 stocks, scores 1-10, with entry timing classification (Buy Now/Watch Zone/Pass), initial stop at max(entry - 2.5x ATR, SMA50 x 0.99) capped at 15% loss, trailing stop at 15% below running high after 10% gain. Personal investor checking weekly. Watch Zone to Buy Now transition is a natural potential scaling point.",
+    "recommended_approach": "Use a hybrid approach that leverages the system's existing Watch Zone / Buy Now structure as a natural, signal-based scaling mechanism — NOT time-based DCA. Recommended rules: (1) When a stock first appears as Buy Now, invest the full computed position size immediately (lump sum). The academic evidence strongly favors this over arbitrary scaling. (2) The Watch Zone to Buy Now transition IS the scaling-in mechanism: stocks that start in Watch Zone get zero allocation; when they transition to Buy Now, they receive their full allocation at that point. This is economically equivalent to scaling in, but the trigger is a meaningful signal (technical conditions met) rather than arbitrary time intervals. (3) Do NOT split Buy Now entries into 50/50 or other arbitrary fractions across weeks. The system only checks once per week — splitting across 2-3 weeks creates a 2-3 week DCA window that sacrifices expected return with negligible risk reduction. At weekly frequency with a 5-stock portfolio, the opportunity cost of delayed entry exceeds the smoothing benefit. (4) Exception: for positions where the initial stop is at the 15% hard cap (the WIDE STOP flag from entry_signals.py), consider entering at 60-70% of computed position size and adding the remaining 30-40% if the stock reaches the trailing stop activation level (entry + 10%). This is the one case where scaling in is justified — it reduces the risk of a full-size position with an unusually wide stop. (5) Value averaging is not recommended — it requires variable cash contributions and is operationally complex for a weekly system managing 5 positions.",
+    "sizing_formula": {
+      "name": "Signal-Based Scaling with Wide Stop Exception",
+      "inputs": {
+        "computed_position_size": "Position size from the primary sizing method (e.g., quarter-Kelly or volatility-based)",
+        "entry_classification": "Buy Now, Watch Zone, or Pass",
+        "wide_stop_flag": "Boolean — true if initial stop implies >12% loss from entry (near the 15% hard cap)",
+        "trailing_stop_activation": "Entry price x 1.10 (10% gain from entry)"
+      },
+      "steps": [
+        "Step 1: If entry_classification is Watch Zone or Pass, allocation = 0. Wait for Buy Now signal.",
+        "Step 2: If Buy Now AND wide_stop_flag is False, allocate 100% of computed_position_size immediately.",
+        "Step 3: If Buy Now AND wide_stop_flag is True, allocate 65% of computed_position_size immediately. Set a pending order for the remaining 35% at the trailing_stop_activation price (entry + 10%).",
+        "Step 4: If the stock reaches trailing_stop_activation, add the remaining 35%. The average entry price is now approximately entry_price x 1.035 (3.5% higher than initial entry, which is a small cost for the risk reduction).",
+        "Step 5: If the stock hits the initial stop before reaching +10%, the loss is incurred on only 65% of the intended position — reducing dollar loss by approximately 35%.",
+        "Step 6: If a Watch Zone stock transitions to Buy Now in a subsequent week, treat it as a new Buy Now entry — apply Steps 2-5 at the transition price."
+      ],
+      "output": "Dollar amount to allocate at entry, plus conditional add-on amount and trigger price"
+    },
+    "example_calculation": {
+      "portfolio_value": 50000,
+      "stocks": [
+        {
+          "ticker": "AAPL",
+          "computed_position_size_pct": "25%",
+          "computed_position_dollars": 12500,
+          "entry_classification": "Buy Now",
+          "wide_stop_flag": false,
+          "initial_allocation": "100% = $12,500 at current price (e.g., $195)",
+          "pending_add": "None",
+          "rationale": "Normal stop width. Academic evidence strongly favors immediate full entry."
+        },
+        {
+          "ticker": "MSFT",
+          "computed_position_size_pct": "25%",
+          "computed_position_dollars": 12500,
+          "entry_classification": "Buy Now",
+          "wide_stop_flag": true,
+          "initial_stop_pct": "14.2% (near the 15% cap — WIDE STOP flagged)",
+          "initial_allocation": "65% = $8,125 at current price (e.g., $420)",
+          "pending_add": "35% = $4,375 at $462 (entry + 10%)",
+          "rationale": "Wide stop means high dollar risk. Scaling in reduces risk of full loss on the large position. If MSFT hits $462, add remaining $4,375. Average cost becomes ~$435. If MSFT hits stop first (~$360), loss is on $8,125 not $12,500 — saving approximately $625 in dollar loss."
+        },
+        {
+          "ticker": "UNH",
+          "computed_position_size_pct": "22%",
+          "computed_position_dollars": 11000,
+          "entry_classification": "Buy Now",
+          "wide_stop_flag": false,
+          "initial_allocation": "100% = $11,000",
+          "pending_add": "None",
+          "rationale": "Normal stop width. Full entry."
+        },
+        {
+          "ticker": "JPM",
+          "computed_position_size_pct": "20%",
+          "computed_position_dollars": 10000,
+          "entry_classification": "Watch Zone",
+          "initial_allocation": "$0 — Watch Zone, no entry",
+          "pending_add": "Full $10,000 when/if JPM transitions to Buy Now",
+          "rationale": "Watch Zone acts as a natural scaling mechanism. JPM enters the watchlist but gets no capital until conditions improve. This IS scaling in — driven by a signal, not an arbitrary time split."
+        },
+        {
+          "ticker": "LLY",
+          "computed_position_size_pct": "0%",
+          "computed_position_dollars": 0,
+          "entry_classification": "Pass",
+          "initial_allocation": "$0",
+          "pending_add": "None",
+          "rationale": "Pass — no allocation."
+        }
+      ],
+      "summary": "Immediate deployment: $31,625 (63.3% of portfolio). Pending conditional add: $4,375 (8.7%) for MSFT at +10%. Waiting on Watch Zone signal: $10,000 (20.0%) for JPM. Cash reserve: $8,000 (16.0%) until signals trigger. The Watch Zone mechanism naturally implements scaling — capital is deployed in tranches as stocks meet progressively stricter criteria, without arbitrary time-based DCA. The wide-stop exception for MSFT provides tactical risk reduction for the one position with outsized stop-loss exposure."
+    }
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Vanguard Investment Strategy Group",
+        "detail": "The 2012 Vanguard study is the most widely cited practitioner reference on this topic. Their conclusion: 'We recommend lump-sum investing (LSI) over dollar-cost averaging (DCA) because LSI provides a higher probability of outperformance.' They acknowledge DCA may be appropriate for investors who 'would otherwise not invest at all' due to fear of loss. Vanguard updated their guidance in 2023, reaffirming the original findings with additional data through 2022."
+      },
+      {
+        "source": "Nick Maggiulli — 'Just Keep Buying' (2022) and Of Dollars and Data blog",
+        "detail": "Data scientist at Ritholtz Wealth Management. Extended the Vanguard analysis with additional markets and timeframes. Key insight for individual stock investing (vs. index investing): DCA makes even less sense for individual stocks than for indices because individual stocks have higher volatility and wider return distributions, making the opportunity cost of delayed entry higher. Also distinguishes between DCA with existing capital (suboptimal) vs regular investing from income (not DCA at all — just investing as money becomes available, which is optimal)."
+      },
+      {
+        "source": "Mark Minervini — 'Trade Like a Stock Market Wizard' (2013)",
+        "detail": "US Investing Championship winner (1997). Strong advocate for scaling in, but specifically with confirmation signals — NOT time-based averaging. His approach: enter a pilot position (25-50% of intended size), then add only if the stock moves in your favor and confirms the thesis (breaks above a resistance level, volume confirms, etc.). Never average down. This aligns with our system's Watch Zone to Buy Now transition logic."
+      },
+      {
+        "source": "William O'Neil — 'How to Make Money in Stocks' (CANSLIM methodology)",
+        "detail": "O'Neil advocates pyramiding — adding to winning positions. Buy the initial position at the breakout point, add up to 5% above breakout if the stock moves favorably. Never add to a position that is below your purchase price. This is scaling in based on price confirmation, which is philosophically aligned with the Buy Now signal as entry trigger."
+      },
+      {
+        "source": "Van Tharp — 'Trade Your Way to Financial Freedom' (2006)",
+        "detail": "Position sizing expert. Distinguishes between 'averaging down' (adding to losers — almost universally condemned by practitioners) and 'scaling in on confirmation' (adding to winners — supported by momentum evidence). Key point: the value of scaling in depends entirely on whether your confirmation signal adds information. If it does, scaling in is rational; if it is just a time delay, it is DCA by another name and suboptimal."
+      },
+      {
+        "source": "Larry Swedroe — 'The Only Guide to a Winning Investment Strategy You'll Ever Need'",
+        "detail": "Strong advocate for lump sum investing, especially for passive index investors. Argues that DCA is a marketing tool that financial advisors use to reduce their own career risk (if the market drops right after a lump sum recommendation, the advisor looks bad). For individual stock picks in an active system, Swedroe would argue the question is moot — if your system says Buy Now, the analysis has already been done and delay adds no value."
+      }
+    ],
+    "backtest_results": [
+      {
+        "description": "Vanguard (2012): LSI vs 12-month DCA across multiple markets and time periods",
+        "results": "US 60/40 portfolio: LSI outperformed in 67% of rolling 12-month periods (1926-2011). Average LSI outperformance: 2.3%. In the 33% of periods where DCA won, average DCA outperformance was 1.5% — so the upside of DCA when it works is smaller than the downside when it does not. For 100% equity: LSI outperformed in 74% of periods with average outperformance of 3.8%. Shorter DCA windows (6 months) showed similar patterns with slightly smaller magnitude."
+      },
+      {
+        "description": "Rozeff (1994): Empirical US stock analysis 1926-1990",
+        "results": "Over 5-year rolling windows comparing lump sum entry vs 12-month DCA, lump sum outperformed approximately 65% of the time. The advantage was strongest in low-interest-rate environments (where the cash portion of DCA earns very little) and weakest when short-term interest rates were high (reducing the opportunity cost of holding cash during the averaging period)."
+      },
+      {
+        "description": "Maggiulli (2020): Extended analysis including international markets and crisis periods",
+        "results": "Even when starting from market peaks (worst case for lump sum), lump sum still outperformed 12-month DCA approximately 55% of the time over 10-year horizons. The only scenario where DCA consistently outperformed was starting from a market peak immediately followed by a severe bear market (>30% decline within 12 months) — this occurred in less than 10% of historical starting points."
+      },
+      {
+        "description": "Scaling in with confirmation signal (Minervini-style): practitioner evidence",
+        "results": "Minervini reports that adding to positions only after confirmation of breakout (typically 2-5% above initial entry) improved his win rate on the added portion to approximately 60-65% vs 50-55% for the initial entry. The cost is a slightly higher average entry price (2-5% above the initial buy), but this is offset by the improved probability of a winning trade. No formal academic backtest exists for this approach, but it aligns with momentum persistence evidence (Jegadeesh and Titman 1993) — stocks moving up tend to continue moving up in the short term."
+      },
+      {
+        "description": "Weekly rebalancing frequency impact on scaling decisions",
+        "results": "For a system that checks weekly, a 2-tranche scaling approach (entering 50% in week 1 and 50% in week 2) creates at most a 1-week DCA window. With typical weekly stock return standard deviation of approximately 3-4% (annualized ~20-25%), the expected benefit of this 1-week averaging is negligible — on the order of 0.1-0.3% risk reduction vs 0.5-1.0% expected return sacrifice. The math strongly favors immediate full entry at weekly checking frequency."
+      }
+    ],
+    "implementation_pitfalls": [
+      {
+        "pitfall": "Confusing dollar-cost averaging of existing capital with regular investing from income",
+        "detail": "DCA of a lump sum (having $50K and investing $10K/month for 5 months) is suboptimal. Regular investing from income ($2K/month as each paycheck arrives) is NOT DCA — it is investing capital as it becomes available, which is optimal. The system produces weekly signals, and the investor presumably has capital ready to deploy. Do not confuse these two scenarios."
+      },
+      {
+        "pitfall": "Scaling in as a disguised inability to commit",
+        "detail": "If the scoring system says a stock is Buy Now with a score of 8.5, entering at half size 'to be safe' and waiting for confirmation is essentially saying you do not trust the system. If the system's Buy Now signal is not trustworthy enough for full entry, the problem is with the signal, not the position sizing. Fix the signal, do not paper over it with scaling."
+      },
+      {
+        "pitfall": "Averaging down on losers disguised as scaling in",
+        "detail": "Some investors plan to 'scale in' by buying more if the stock drops — this is averaging down, not scaling in on confirmation. It is only justified if the scoring model still rates the stock highly AND the entry timing is still Buy Now. In practice, if a stock drops significantly after entry, the entry timing conditions (above SMA200, MAD in range, etc.) often deteriorate, meaning the system would no longer classify it as Buy Now. Never average down mechanically."
+      },
+      {
+        "pitfall": "Opportunity cost of idle cash in a 5-position portfolio",
+        "detail": "With only 5 slots and a weekly check-in, any cash held back for future scaling is cash earning the risk-free rate. In a 5-stock concentrated portfolio, the marginal expected return of each additional dollar deployed is high (these are the system's best ideas). Holding 20-30% of portfolio in cash 'waiting to scale in' can cost 1-3% annually in expected return for a concentrated equity strategy."
+      },
+      {
+        "pitfall": "Scaling in at weekly frequency provides almost no averaging benefit",
+        "detail": "Effective averaging requires multiple entry points spread across a meaningful price range. At weekly frequency with 2-3 tranches, you get at most 2-3 price points over 2-3 weeks. This provides almost no statistical averaging benefit compared to the 12-month, 12-entry-point DCA studied by Vanguard. The smoothing effect of 2-3 points is negligible relative to the variance of individual stock returns."
+      },
+      {
+        "pitfall": "Tax complexity from multiple entry lots",
+        "detail": "Multiple entries at different prices create multiple tax lots with different cost bases. For a personal investor, this adds complexity to tax management (identifying specific lots for tax-loss harvesting or LTCG optimization). In a 5-stock portfolio with simple buy-and-hold intentions, this complexity is not warranted unless the scaling provides a meaningful risk benefit."
+      }
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://corporate.vanguard.com/content/dam/corp/research/pdf/Dollar-cost-averaging-just-means-taking-risk-later-vanguard.pdf",
+      "https://doi.org/10.2307/2330116",
+      "https://doi.org/10.1093/rof/rfh038",
+      "https://doi.org/10.3905/jpm.1994.409471",
+      "https://doi.org/10.3905/jpm.1995.409536",
+      "https://doi.org/10.2469/faj.v55.n2.2265"
+    ],
+    "practitioner_urls": [
+      "https://ofdollarsanddata.com/dollar-cost-averaging-vs-lump-sum/",
+      "https://www.amazon.com/Just-Keep-Buying-Proven-wealth/dp/0857199250",
+      "https://www.amazon.com/Trade-Like-Stock-Market-Wizard/dp/0071807225",
+      "https://www.amazon.com/How-Make-Money-Stocks-Winning/dp/0071614133",
+      "https://www.amazon.com/Trade-Your-Way-Financial-Freedom/dp/007148664X"
+    ]
+  },
+  "uncertain": [
+    "academic_urls"
+  ]
+}

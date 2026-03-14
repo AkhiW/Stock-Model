@@ -1,0 +1,68 @@
+fields:
+  basic_info:
+    description: "Core identification of the research item"
+    fields:
+      - name: topic_name
+        description: "Name of the specific topic being researched"
+        detail_level: brief
+      - name: category
+        description: "Category: Core Sizing Methods, Sizing Criteria, Risk Management, Implementation, or Research Foundation"
+        detail_level: brief
+      - name: primary_papers
+        description: "List of key academic papers and practitioner references with authors, year, title"
+        detail_level: detailed
+
+  academic_evidence:
+    description: "Specific findings from academic research"
+    fields:
+      - name: key_findings
+        description: "The most important quantitative findings — specific numbers, optimal allocations, Sharpe improvements, drawdown reductions. Be precise."
+        detail_level: detailed
+      - name: methodology
+        description: "How the research was conducted — sample period, universe, methodology"
+        detail_level: moderate
+      - name: sample_details
+        description: "Sample size, time period, geographic scope"
+        detail_level: moderate
+
+  application_to_system:
+    description: "How this applies to our specific 5-stock weekly scoring system"
+    fields:
+      - name: system_context
+        description: "Our system: weekly S&P 500 scoring, top 5 picks, scores 1-10, entry timing (Buy Now/Watch Zone/Pass), initial stop (2.5x ATR, 15% cap), trailing stop (15%), personal investor"
+        detail_level: brief
+      - name: recommended_approach
+        description: "Specific recommendation for how to size positions in our system, with concrete formulas or rules"
+        detail_level: detailed
+      - name: sizing_formula
+        description: "If applicable, the exact formula or algorithm for computing position size. Include inputs and outputs."
+        detail_level: detailed
+      - name: example_calculation
+        description: "A worked example showing how the sizing would work for a hypothetical $50K portfolio with our top 5 stocks"
+        detail_level: detailed
+
+  practitioner_evidence:
+    description: "Evidence from practitioners and real-world application"
+    fields:
+      - name: practitioner_sources
+        description: "Sources from quant firms, portfolio managers, trading authors"
+        detail_level: moderate
+      - name: backtest_results
+        description: "Specific backtest or empirical results with numbers"
+        detail_level: detailed
+      - name: implementation_pitfalls
+        description: "Common mistakes or issues when implementing this approach"
+        detail_level: moderate
+
+  sources:
+    description: "URLs and references"
+    fields:
+      - name: academic_urls
+        description: "Direct URLs to papers"
+        detail_level: moderate
+      - name: practitioner_urls
+        description: "URLs to practitioner articles or tools"
+        detail_level: moderate
+
+uncertain:
+  description: "Reserved field — lists all field names where the agent was not confident in the value."

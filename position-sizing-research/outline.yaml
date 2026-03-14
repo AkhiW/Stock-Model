@@ -1,0 +1,51 @@
+topic: "Position Sizing Strategies for a Weekly Stock Scoring System"
+
+items:
+  - name: "Kelly Criterion and Fractional Kelly"
+    category: "Core Sizing Methods"
+    description: "Kelly criterion (1956) for optimal bet sizing. Full Kelly vs fractional Kelly (half-Kelly, quarter-Kelly). How to estimate edge and odds from a scoring model. Why full Kelly is too aggressive for equity portfolios. Thorp (2006, 2008) on practical Kelly applications. Relationship between Kelly fraction and drawdown risk."
+
+  - name: "Volatility-Based Position Sizing"
+    category: "Core Sizing Methods"
+    description: "ATR-based position sizing — risking a fixed dollar amount per position scaled by ATR(14). Van Tharp's percent-risk model. Clenow's risk parity approach for trend following. Formula: position_size = (account_risk_per_trade) / (entry_price - stop_loss). How this interacts with our existing 2.5x ATR initial stop and 15% hard cap."
+
+  - name: "Equal Weight vs Risk Parity vs Score-Weighted"
+    category: "Core Sizing Methods"
+    description: "Equal weight (1/N) — DeMiguel, Garlappi & Uppal (2009) showing 1/N beats mean-variance optimization out of sample. Risk parity — sizing inversely proportional to volatility. Score-weighted — allocating more to higher-scoring stocks. Evidence for each approach with a concentrated 5-stock portfolio."
+
+  - name: "Conviction-Based Sizing from Scoring Model"
+    category: "Sizing Criteria"
+    description: "Using the stock's final score (1-10 scale) to determine position size. Should a score of 9.0 get 2x the allocation of a 7.0? Score gap between top 5 stocks as a sizing signal. Cluster score dispersion — if one stock dominates all clusters vs another that's mediocre everywhere but averages well. Entry timing classification as a sizing modifier (Buy Now gets full size, Watch Zone gets reduced)."
+
+  - name: "Maximum Position Size and Concentration Limits"
+    category: "Risk Management"
+    description: "Maximum single-position size for a personal portfolio. Sector concentration limits. Academic evidence on optimal number of holdings (Statman 1987, Evans & Archer 1968). How concentrated is too concentrated for 5 stocks? What percentage of portfolio per position (10%, 15%, 20%, 25%)? Relationship between concentration and tracking error."
+
+  - name: "Stop-Loss Driven Sizing"
+    category: "Sizing Criteria"
+    description: "Position sizing based on stop-loss distance — if the stop implies 15% downside, reduce size so max portfolio impact is capped (e.g., 2% of total portfolio at risk per position). The WIDE STOP flag in our system as a sizing trigger. Van Tharp's R-multiple framework. Fixed fractional vs fixed ratio position sizing. How to handle the trailing stop activation — should position size increase after 10% gain?"
+
+  - name: "Portfolio-Level Risk Budget"
+    category: "Risk Management"
+    description: "Total portfolio heat — maximum aggregate risk across all open positions. How much of total capital to deploy vs keep in cash. Macro regime as a sizing input — should credit stress regime reduce total exposure? Cash drag vs drawdown protection tradeoff. Correlation between top 5 picks — if all are in the same sector, should total exposure be reduced?"
+
+  - name: "Scaling In and Dollar-Cost Averaging"
+    category: "Implementation"
+    description: "Scaling into positions (e.g., 50% at Buy Now, 50% after confirmation). Dollar-cost averaging vs lump sum — Vanguard (2012) study showing lump sum wins ~67% of the time. Weekly investor context — does scaling in make sense when you only check once per week? Watch Zone to Buy Now transition as a natural scaling opportunity."
+
+  - name: "Rebalancing and Position Adjustment"
+    category: "Implementation"
+    description: "When to rebalance a 5-stock portfolio. Calendar rebalancing (weekly with the scoring run) vs threshold rebalancing (when weights drift >5%). Tax-lot considerations for personal accounts. What happens when a stock drops out of top 5 — immediate sell vs gradual reduction? Interaction with stop-loss system — stops handle the downside, but what about a stock that's flat and loses its score rank?"
+
+  - name: "Academic Evidence on Optimal Portfolio Size"
+    category: "Research Foundation"
+    description: "How many stocks are needed for adequate diversification? Evans & Archer (1968) classic study. Statman (1987) arguing 30-40 stocks needed. Campbell, Lettau, Malkiel & Xu (2001) on rising idiosyncratic volatility. Is a 5-stock concentrated portfolio defensible? Evidence on concentrated vs diversified active portfolios — Kacperczyk, Sialm & Zheng (2005), Brands, Brown & Gallagher (2005). Best Idea portfolios — Cohen, Polk & Silli (2010)."
+
+  - name: "Practical Position Sizing for Personal Portfolios"
+    category: "Implementation"
+    description: "Position sizing for a personal (non-institutional) investor with a home desktop system. Total portfolio size considerations ($10K vs $50K vs $100K+). Commission and spread impact on small positions. Minimum position size for meaningful impact. Psychological aspects — can you stomach a 15% loss on a 25% position? Behavioral finance on loss aversion and position sizing. Simple practical rules that work."
+
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results

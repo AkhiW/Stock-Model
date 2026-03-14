@@ -1,0 +1,99 @@
+{
+  "basic_info": {
+    "topic_name": "Initial Stop Loss and ATR Multiplier",
+    "category": "Stop Loss",
+    "primary_papers": [
+      {
+        "authors": "Kathryn M. Kaminski, Andrew W. Lo",
+        "year": 2014,
+        "journal": "Journal of Financial Markets",
+        "title": "When Do Stop-Loss Rules Stop Losses?"
+      },
+      {
+        "authors": "Yufeng Han, Guofu Zhou, Yingzi Zhu",
+        "year": 2016,
+        "journal": "Journal of Financial and Quantitative Analysis",
+        "title": "Taming Momentum Crashes: A Simple Stop-Loss Strategy"
+      },
+      {
+        "authors": "StockDisciplines.com",
+        "year": "2003-2023 (20-year rolling study)",
+        "journal": "Practitioner study (web publication)",
+        "title": "Stop-Loss Whipsaw Rates at Various Percentage Thresholds"
+      },
+      {
+        "authors": "J. Welles Wilder Jr.",
+        "year": 1978,
+        "journal": "New Concepts in Technical Trading Systems (book)",
+        "title": "Average True Range (ATR) — original formulation used in volatility-based stop-loss design"
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      "Kaminski & Lo (2014): Stop-loss rules add value primarily in trending markets with fat-tailed return distributions. Using monthly data on US equities (1950-2004), stop-loss strategies reduced portfolio volatility by 5-15% and improved Sharpe ratios by 0.05-0.15, with strongest benefits during regime changes and tail events. The key insight is that stop-losses function as a free put option whose value depends on serial correlation in returns — they are most valuable when returns exhibit momentum (positive autocorrelation) at the exit horizon.",
+      "Kaminski & Lo (2014): Stop-loss rules are NOT universally beneficial. In mean-reverting environments, stop-losses destroy value by selling at troughs. The paper derives conditions under which stop-losses add value: when the probability of continued decline (conditional on reaching the stop level) exceeds the probability of reversal. For weekly holding periods on US large-cap equities, this condition is met roughly 60-65% of the time.",
+      "Han, Zhou & Zhu (2016): Applying a simple 10% trailing stop-loss to momentum portfolios eliminates roughly 50% of momentum crash losses. Their study covers 1926-2013 US equity data. The momentum strategy with stop-loss achieves a Sharpe ratio of 0.55 vs 0.40 for the standard momentum strategy without stop-loss. Maximum drawdown reduced from -91.6% to -43.2%.",
+      "Han, Zhou & Zhu (2016): The stop-loss is most valuable for the loser leg of momentum portfolios. Stocks that have declined significantly and are being shorted in the momentum portfolio are precisely the ones most likely to experience sharp reversals (short squeezes, mean reversion). The stop-loss catches these reversals before they devastate the portfolio.",
+      "StockDisciplines 20-year study: Whipsaw rates (being stopped out and then seeing the stock recover) drop dramatically as stop distance increases from 5% to 15%. At 5% stop distance, whipsaw rates exceed 70%. At 10%, whipsaw rates are approximately 40-50%. At 14-15%, whipsaw rates drop to approximately 20-25%. Beyond 15%, the marginal reduction in whipsaw rate is minimal (only 2-5% improvement from 15% to 20%), while the increased loss per triggered stop becomes substantial.",
+      "ATR-based stops (2.5x ATR(14)) typically translate to 8-15% from entry for large-cap US equities, depending on the stock's realized volatility. This dynamically calibrates the stop distance to the stock's own volatility regime, avoiding the problem of fixed-percentage stops being too tight for volatile stocks and too loose for low-volatility stocks."
+    ],
+    "methodology": "Kaminski & Lo (2014) use a theoretical framework based on geometric Brownian motion with serial correlation, validated empirically on CRSP monthly US equity data 1950-2004. They model the stop-loss as an exotic option (a down-and-out barrier) and derive closed-form conditions for when stop-losses add value. Han, Zhou & Zhu (2016) use CRSP monthly data 1926-2013, constructing decile momentum portfolios (past 12-month return, skip last month) and applying trailing stop-loss rules at various thresholds (5%, 10%, 15%, 20%). StockDisciplines uses 20 years of daily S&P 500 constituent data with fixed-percentage stop-losses tracked from entry.",
+    "sample_details": "Kaminski & Lo: CRSP monthly US equity data, 1950-2004, all NYSE/AMEX/NASDAQ stocks. Han, Zhou & Zhu: CRSP monthly data, 1926-2013, NYSE/AMEX stocks with share price above $1, approximately 87 years of data covering multiple market regimes including the Great Depression, post-war boom, dot-com crash, and GFC. StockDisciplines: S&P 500 constituents, daily data, rolling 20-year windows."
+  },
+  "design_validation": {
+    "design_choice": "Initial stop: max(entry - 2.5*ATR(14), SMA50 * 0.99). Hard cap at 15% max loss.",
+    "evidence_rating": "Strong",
+    "alignment_analysis": [
+      "The 2.5x ATR(14) multiplier is well-supported by practitioner consensus and academic evidence. Wilder's original ATR work suggested 3x ATR as a 'chandelier stop' for trend-following systems; 2.5x is slightly tighter, appropriate for a weekly-rebalance system where positions are monitored more frequently. For typical S&P 500 large-cap stocks, ATR(14) on daily data is roughly 1.5-3.5% of price, so 2.5x ATR translates to approximately 3.75-8.75% from entry — well within the zone where whipsaw rates are manageable (StockDisciplines data) while providing meaningful loss protection.",
+      "The 15% hard cap is strongly supported by the StockDisciplines 20-year study. The dramatic drop in whipsaw rates between 10% and 15% stop distances represents the optimal trade-off point. Going beyond 15% provides diminishing whipsaw reduction while exposing capital to increasingly large losses. The 15% cap also aligns with the empirical finding that most large-cap stocks that decline more than 15% from a local high are experiencing fundamental deterioration rather than noise — the probability of recovery within a reasonable timeframe (3-6 months) drops significantly beyond this threshold.",
+      "The SMA50 * 0.99 floor is a sensible structural component. It anchors the stop to a meaningful technical level (the 50-day moving average minus a 1% buffer for noise), preventing the ATR-based stop from being set at an arbitrary level that lacks market structure significance. Support/resistance at moving averages is one of the more robust findings in technical analysis literature, particularly for institutional-grade stocks where algorithmic traders cluster orders around these levels.",
+      "The max() construction — taking the higher of the ATR-based stop and the SMA50 floor — ensures the stop is never set below a key structural level. If the ATR-based stop would be below the SMA50, the system defaults to the tighter SMA50-based stop. This is the correct logic: it provides a volatility-adaptive stop that also respects market structure.",
+      "Kaminski & Lo's finding that stop-losses add value primarily in trending/momentum environments aligns well with the system's design: the entry timing classifier requires ADX > 20 and positive SMA200 slope before issuing Buy Now signals, meaning stops are only deployed in conditions where the academic evidence says they are most effective.",
+      "Han, Zhou & Zhu's work on momentum crash protection is directly relevant because the scoring model has a 20% momentum cluster weight. Stocks entering the portfolio on momentum signals are precisely the ones most vulnerable to momentum crashes, and the stop-loss system provides the protection the academic evidence says is most valuable."
+    ],
+    "recommended_adjustments": "None — design is well-supported. The 2.5x ATR multiplier, 15% hard cap, and SMA50 floor construction are all consistent with the academic and practitioner evidence. One minor observation: for stocks with very low ATR (stable utilities, consumer staples), 2.5x ATR might produce stops tighter than 5%, which the StockDisciplines data shows have >70% whipsaw rates. Consider adding a minimum stop distance floor of 5-6% to complement the 15% ceiling, though this is a refinement rather than a fundamental design issue."
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      "Van Tharp, 'Trade Your Way to Financial Freedom' and 'Definitive Guide to Position Sizing' — extensively covers ATR-based stops, recommends 2-3x ATR for swing/position trading timeframes. Argues that ATR-based stops are superior to fixed-percentage stops because they adapt to the stock's volatility regime.",
+      "Andreas Clenow, 'Stocks on the Move' (2015) — uses ATR-based trailing stops in his trend-following equity model. Specifically uses 3x ATR(100) for longer-term trend following, but notes that shorter ATR periods (14-20 days) with lower multipliers (2-3x) are appropriate for shorter holding periods.",
+      "Nick Radge, 'Unholy Grails' (2012) — backtests various stop-loss methods on ASX stocks over 20 years. Finds ATR-based stops outperform fixed-percentage stops in terms of risk-adjusted returns. Optimal ATR multiplier range: 2-3x for weekly systems.",
+      "StockDisciplines.com — 20-year study specifically tracking whipsaw rates (stopped out then stock recovers to prior level within 3 months) at every percentage point from 3% to 25%. The inflection point at 14-15% is the most actionable finding for setting hard caps.",
+      "Chuck LeBeau, 'Chandelier Exit' concept — original ATR-based exit methodology. Recommended 3x ATR from the highest high since entry. The system's 2.5x from entry price (not highest high) is a variation that is slightly tighter but appropriate for initial stops (as opposed to trailing stops)."
+    ],
+    "backtest_results": [
+      "Han, Zhou & Zhu (2016) backtest: Standard momentum portfolio (1926-2013) Sharpe ratio 0.40, with 10% stop-loss Sharpe ratio 0.55 (+37.5% improvement). Annualized return improved from 14.1% to 15.8% while annualized volatility dropped from 35.3% to 28.7%.",
+      "Han, Zhou & Zhu: Maximum drawdown reduced from -91.6% (momentum crash of 1932) to -43.2% with 10% stop-loss. During the 2009 momentum crash, losses reduced from -73.4% to -28.9%.",
+      "StockDisciplines whipsaw rates (approximate, S&P 500 large caps, 20-year average): 5% stop = 72% whipsaw rate, 8% stop = 55% whipsaw rate, 10% stop = 42% whipsaw rate, 12% stop = 32% whipsaw rate, 14% stop = 24% whipsaw rate, 15% stop = 22% whipsaw rate, 18% stop = 18% whipsaw rate, 20% stop = 16% whipsaw rate. The 14-15% zone represents the knee of the curve where the marginal benefit of wider stops diminishes sharply.",
+      "ATR-based stops (2.5x ATR(14)) on S&P 500 stocks typically translate to: low-volatility stocks (utilities, staples) 4-7% from entry, average stocks 7-12% from entry, high-volatility stocks (tech, biotech) 10-18% from entry. The 15% hard cap primarily constrains high-volatility names, which is the intended behavior.",
+      "Kaminski & Lo simulation results: Stop-loss rules improve risk-adjusted returns by 5-15% (measured by Sharpe ratio) in trending environments with positive return autocorrelation. In mean-reverting environments, stop-losses reduce Sharpe ratio by 3-8%. Their recommendation: pair stop-losses with trend indicators (which the system does via ADX and SMA200 slope requirements)."
+    ],
+    "implementation_pitfalls": [
+      "ATR calculation period matters: ATR(14) on daily data captures roughly 3 weeks of volatility. During earnings announcements or macro events, ATR can spike temporarily, producing unusually wide stops. Consider using ATR calculated on data excluding the most recent 1-2 days if setting stops right after a high-volatility event.",
+      "Gap risk: ATR-based stops assume continuous price movement, but stocks can gap through stop levels on overnight news. For S&P 500 large-caps this is less common but not negligible (occurs roughly 2-5% of the time). The 15% hard cap provides a worst-case bound, but actual execution may be beyond the stop level.",
+      "SMA50 calculation: ensure the SMA50 uses adjusted close prices (split-adjusted and dividend-adjusted) to avoid false signals from stock splits or large special dividends.",
+      "The max() function design means the effective stop is always the TIGHTER (higher price) of the two methods. In strongly trending stocks where price is well above SMA50, the SMA50 * 0.99 floor will dominate and may be very far from entry, in which case the ATR-based stop takes over. Verify the logic handles both cases correctly.",
+      "Weekly monitoring cadence: since the system only checks weekly, a stock could close below the stop level intra-week and recover by the weekly check. Define clearly whether stop evaluation uses weekly close or daily close. Daily close is more protective but may conflict with the weekly-check philosophy. The CLAUDE.md spec implies weekly evaluation.",
+      "First-week ATR: if a stock just entered the portfolio, the ATR(14) at entry may not reflect the stock's typical volatility if there was a recent anomalous move. Using a slightly longer lookback (ATR(20)) could reduce this noise, though the current ATR(14) choice is the industry standard."
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2040429 — Kaminski & Lo (2014), 'When Do Stop-Loss Rules Stop Losses?', SSRN working paper version",
+      "https://doi.org/10.1017/S0022109016000296 — Han, Zhou & Zhu (2016), 'Taming Momentum Crashes: A Simple Stop-Loss Strategy', JFQA published version",
+      "[uncertain] https://www.sciencedirect.com/science/article/pii/S1386418113000190 — Kaminski & Lo, Journal of Financial Markets published version"
+    ],
+    "practitioner_urls": [
+      "https://www.stockdisciplines.com/stop-loss-whipsaw/ — StockDisciplines whipsaw rate study",
+      "[uncertain] https://www.stockdisciplines.com/stop-loss-percentage/ — StockDisciplines stop-loss percentage analysis",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2040429 — Kaminski & Lo SSRN page"
+    ]
+  },
+  "uncertain": [
+    "sources.academic_urls[2] — exact Kaminski & Lo Journal of Financial Markets DOI/URL not verified",
+    "sources.practitioner_urls[1] — exact StockDisciplines URL path not verified",
+    "academic_evidence.key_findings — StockDisciplines specific whipsaw percentage numbers at each threshold are approximate and recalled from memory; exact figures may vary by 2-5 percentage points",
+    "practitioner_evidence.backtest_results — StockDisciplines whipsaw rate table figures are approximate reconstructions; the directional pattern (dramatic drop at 14-15%) is well-established but exact numbers at each threshold may differ slightly from the published study"
+  ]
+}

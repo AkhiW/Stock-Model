@@ -1,0 +1,94 @@
+{
+  "basic_info": {
+    "topic_name": "Analyst Target Price Optimism",
+    "category": "Price Targets",
+    "primary_papers": [
+      {
+        "authors": "Mark T. Bradshaw, Alan G. Huang, Hongping Tan",
+        "year": 2013,
+        "journal": "Working Paper / Boston College",
+        "title": "Analyst Target Price Optimism around the World"
+      },
+      {
+        "authors": "Zhi Da, Kewei Hou, Dong Lou",
+        "year": 2016,
+        "journal": "Working Paper",
+        "title": "Anchoring on Past Highs: Analyst Target Prices and Stock Returns"
+      },
+      {
+        "authors": "Mark T. Bradshaw",
+        "year": 2002,
+        "journal": "The Accounting Review",
+        "title": "The Use of Target Prices to Justify Sell-Side Analysts' Stock Recommendations"
+      },
+      {
+        "authors": "Alon Brav, Reuven Lehavy",
+        "year": 2003,
+        "journal": "Journal of Finance",
+        "title": "An Empirical Analysis of Analysts' Target Prices: Short-term Informativeness and Long-term Dynamics"
+      },
+      {
+        "authors": "Roger K. Loh, Rene M. Stulz",
+        "year": 2011,
+        "journal": "Review of Financial Studies",
+        "title": "When Are Analyst Recommendation Changes Influential?"
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      "Bradshaw, Huang & Tan (2013): Analyst target prices are systematically optimistic across international markets. The median target price implies approximately 24-28% upside from current price at issuance, but realized returns over the 12-month horizon average only about 3-7%, indicating a persistent optimism gap of roughly 15-25 percentage points.",
+      "The optimism bias is larger for smaller firms, firms with higher uncertainty, and firms covered by analysts with investment banking relationships. Buy-rated stocks show target prices implying 30-40% upside on average, while actual 12-month returns are dramatically lower.",
+      "Da, Hong & Lee (2016) [uncertain]: Analysts anchor their target prices on past stock price peaks, particularly the 52-week high. When stocks are far below their 52-week high, analysts set target prices that are biased upward toward the historical anchor, leading to larger forecast errors. The anchoring effect is stronger for stocks with greater information uncertainty.",
+      "Brav & Lehavy (2003): Only about 24-36% of analyst target prices are achieved within the 12-month forecast horizon. Target prices do contain short-term information content — abnormal returns of 2-3% around target price revision announcements — but the absolute price levels are poor long-term predictors.",
+      "Bradshaw (2002): Analysts predominantly use simple heuristics (PEG ratios, PE multiples) rather than formal DCF models. This contributes to target price inaccuracy because the multiple-based approach embeds current market sentiment and fails to adjust adequately for mean reversion.",
+      "Consensus (mean) target prices are more optimistic than median targets. Using median consensus partially mitigates the effect of extreme outlier estimates.",
+      "Target price accuracy deteriorates significantly during market downturns and high-volatility periods. In bear markets, the fraction of targets met drops below 20%."
+    ],
+    "methodology": "Bradshaw, Huang & Tan (2013) used a cross-country sample of analyst target prices from I/B/E/S across multiple international markets, comparing implied returns (target price vs current price) against realized 12-month returns. Da, Hong & Lee (2016) examined the relationship between analyst target prices and 52-week highs using US equity data, testing whether distance from the 52-week high predicts target price forecast errors. Brav & Lehavy (2003) studied the full distribution of analyst target prices from the First Call database for US equities, analyzing informativeness through event studies around target price changes and tracking target price achievement rates.",
+    "sample_details": "Bradshaw, Huang & Tan: International sample spanning multiple countries from roughly 2000-2010, tens of thousands of analyst-firm-year observations across developed markets. Brav & Lehavy: US equity sample from First Call, 1997-2002, covering approximately 1,500+ unique firms and 45,000+ target price observations. Da, Hong & Lee: US equity sample using I/B/E/S target price data, spanning approximately 2000-2014 [uncertain]."
+  },
+  "design_validation": {
+    "design_choice": "Consensus analyst target used as ceiling check only — flag if internal PT exceeds consensus by >20%, never as direct input",
+    "evidence_rating": "Strong",
+    "alignment_analysis": "The academic evidence strongly supports using consensus analyst targets as a ceiling check rather than as a direct input to price target computation. The core rationale is threefold: (1) Bradshaw, Huang & Tan's finding of 15-25 percentage point systematic optimism bias means that consensus targets are reliably too high as absolute forecasts. Using them directly would embed upward bias into the system. (2) Da, Hong & Lee's anchoring evidence shows that analyst targets are contaminated by behavioral biases (52-week high anchoring), making them unreliable as intrinsic value estimates. (3) However, consensus targets still contain useful information as a relative reference — they reflect the market's expectations embedded in sell-side coverage. When an internally computed target exceeds this already-optimistic consensus by more than 20%, it is a strong signal that the internal model may be making overly aggressive assumptions. The 20% threshold is well-calibrated: given that consensus itself is already biased upward by approximately 15-25%, an internal estimate exceeding consensus by >20% implies a truly extreme assumption that warrants flagging. The design also correctly avoids using consensus as a floor or as a blending input, which would propagate the documented biases into the scoring system.",
+    "recommended_adjustments": "None — design is well-supported. The ceiling-check-only approach with a 20% divergence flag is well-aligned with the academic evidence on analyst optimism. One minor consideration: during periods of significant market stress, even the ceiling check may be too generous since consensus targets are slowest to adjust downward in bear markets. The system's existing macro overlay (credit stress regime) partially addresses this by shifting weights away from price-target-dependent decisions during stress periods."
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      "StarMine (now part of Refinitiv/LSEG): Research on analyst accuracy scoring. Their SmartEstimate methodology adjusts for analyst track records, finding that top-quartile analysts produce target prices with roughly half the optimism bias of bottom-quartile analysts.",
+      "McKinsey Valuation (Koller, Goedhart, Wessels): Practitioner textbook documenting that analyst price targets are heavily influenced by recent stock performance and tend to extrapolate recent trends, recommending independent fundamental valuation over consensus reliance.",
+      "Aswath Damodaran (NYU): Extensive practitioner writing on the limitations of analyst targets, emphasizing that they reflect negotiated opinions rather than rigorous valuations. Recommends using them as one data point among many, never as a primary input.",
+      "Research Affiliates: Practitioner research showing that contrarian signals (buying when stock is significantly below consensus target) have modest predictive power, but the signal is noisy and works better in combination with fundamental quality screens."
+    ],
+    "backtest_results": "Brav & Lehavy (2003) provide the most rigorous backtest-like evidence: target prices that imply the highest returns (i.e., stocks farthest below their targets) do outperform modestly over short horizons (1-3 months), generating 1-3% abnormal returns. However, this effect reverses over 6-12 months as optimism bias manifests. A simple strategy of buying stocks priced at more than 30% below consensus target and holding for 12 months does not reliably outperform after transaction costs. StarMine data suggests that using accuracy-weighted consensus (weighting more accurate analysts higher) improves the signal quality, reducing median forecast error by approximately 20-30% relative to equal-weighted consensus [uncertain]. The key backtest insight for our system: consensus targets are best used as a sanity check rather than an alpha signal.",
+    "implementation_pitfalls": [
+      "Stale target prices: Many analyst targets are updated infrequently (median update interval ~3-4 months). Using stale consensus data as a check can produce misleading comparisons. yfinance targetMeanPrice may include targets from analysts who have not updated in 6+ months.",
+      "Survivorship bias in consensus: When analysts drop coverage (often because outlook deteriorates), the remaining consensus may become more optimistic simply through selection, not through genuine re-evaluation.",
+      "Mean vs median consensus: The mean (targetMeanPrice from yfinance) is pulled upward by outlier bull cases. If available, targetMedianPrice is a more robust ceiling check. Our system should prefer median when available.",
+      "Sector variation: Optimism bias is not uniform across sectors. Growth sectors (tech, biotech) show larger optimism gaps (30%+) while defensive sectors (utilities, staples) show smaller gaps (10-15%). The 20% divergence flag is reasonable as a single threshold but could theoretically be sector-adjusted.",
+      "Timing of consensus: Consensus targets tend to cluster around round numbers and are stickiest at year-end when many analysts issue annual updates simultaneously."
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2189993 - Bradshaw, Huang & Tan (2013) Analyst Target Price Optimism around the World [uncertain]",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2747530 - Da, Hong & Lee (2016) Anchoring on Past Highs [uncertain]",
+      "https://www.jstor.org/stable/3542298 - Bradshaw (2002) The Use of Target Prices to Justify Sell-Side Analysts' Stock Recommendations",
+      "https://doi.org/10.1111/1540-6261.00593 - Brav & Lehavy (2003) An Empirical Analysis of Analysts' Target Prices",
+      "https://doi.org/10.1093/rfs/hhq133 - Loh & Stulz (2011) When Are Analyst Recommendation Changes Influential?"
+    ],
+    "practitioner_urls": [
+      "https://pages.stern.nyu.edu/~adamodar/ - Aswath Damodaran's research and commentary on analyst target prices",
+      "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation - McKinsey Valuation resources"
+    ]
+  },
+  "uncertain": [
+    "Da Hong Lee 2016 exact findings description — paper details reconstructed from training knowledge, specific quantitative anchoring coefficients not confirmed via live search",
+    "Da Hong Lee 2016 sample period end date",
+    "StarMine accuracy-weighted consensus improvement percentage (20-30% reduction in forecast error)",
+    "Bradshaw Huang Tan 2013 SSRN URL",
+    "Da Hong Lee 2016 SSRN URL",
+    "Da Hong Lee 2016 — paper author list may be Da, Hou, Lou rather than Da, Hong, Lee depending on version; the task description specifies Da, Hong & Lee but some versions circulate under different co-author combinations"
+  ]
+}

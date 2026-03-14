@@ -1,0 +1,377 @@
+{
+  "basic_info": {
+    "topic_name": "Volatility-Based Position Sizing",
+    "category": "Core Sizing Methods",
+    "primary_papers": [
+      {
+        "authors": "Van Tharp, V.K.",
+        "year": 1998,
+        "title": "Trade Your Way to Financial Freedom",
+        "publisher": "McGraw-Hill",
+        "note": "Defines the percent-risk model (CPR model): risk a fixed percentage of equity per trade, with position size determined by dividing dollar risk by per-share risk (distance to stop loss). The foundational practitioner text on risk-based position sizing. Introduced the R-multiple framework for evaluating trades in terms of initial risk units."
+      },
+      {
+        "authors": "Van Tharp, V.K.",
+        "year": 2008,
+        "title": "The Definitive Guide to Position Sizing",
+        "publisher": "IITM (International Institute of Trading Mastery)",
+        "note": "Van Tharp's most detailed treatment. Covers percent-risk, percent-volatility, and CPR models with extensive Monte Carlo simulation evidence. Compares fixed fractional, percent-risk, and percent-volatility approaches across thousands of synthetic trade sequences."
+      },
+      {
+        "authors": "Clenow, A.F.",
+        "year": 2013,
+        "title": "Following the Trend: Diversified Managed Futures Trading",
+        "publisher": "Wiley",
+        "note": "Presents a practical risk parity approach for trend following. Position size = (account_equity * risk_factor) / (ATR * point_value). Uses ATR to equalize risk contribution across positions regardless of price level or asset class. Demonstrates the approach across diversified futures markets 1990-2012."
+      },
+      {
+        "authors": "Clenow, A.F.",
+        "year": 2015,
+        "title": "Stocks on the Move: Beating the Market with Hedge Fund Momentum Strategies",
+        "publisher": "Wiley",
+        "note": "Adapts the ATR-based risk parity approach specifically for equities. Position size = (account_equity * risk_factor) / (ATR_20 * share_price). Targets equal risk contribution per position. Backtest results over 1999-2014 on S&P 500 show improved risk-adjusted returns versus equal-weight."
+      },
+      {
+        "authors": "Wilder, J.W.",
+        "year": 1978,
+        "title": "New Concepts in Technical Trading Systems",
+        "publisher": "Trend Research",
+        "note": "Original definition of ATR (Average True Range). True Range = max(High-Low, |High-PrevClose|, |Low-PrevClose|). ATR = 14-period exponentially smoothed average of True Range. The foundational volatility measure used in all ATR-based sizing and stop placement."
+      },
+      {
+        "authors": "Dennis, R. and Eckhardt, W. (Turtle Trading System)",
+        "year": 1983,
+        "title": "Original Turtle Trading Rules",
+        "note": "The Turtle system used ATR (called 'N') to size positions: 1 unit = 1% of equity / (N * dollars_per_point). One of the earliest systematic applications of volatility-based position sizing. Each unit risked approximately 1% of equity based on a 20-day ATR. Maximum 4 units per market."
+      },
+      {
+        "authors": "Faith, C.",
+        "year": 2007,
+        "title": "Way of the Turtle: The Secret Methods that Turned Ordinary People into Legendary Traders",
+        "publisher": "McGraw-Hill",
+        "note": "Documents the Turtle Traders' ATR-based unit sizing in full detail from a first-hand perspective. Demonstrates how ATR normalization meant a position in volatile crude oil was naturally smaller than one in stable T-bonds, maintaining consistent risk."
+      },
+      {
+        "authors": "Kestner, L.N.",
+        "year": 2003,
+        "title": "Quantitative Trading Strategies",
+        "publisher": "McGraw-Hill",
+        "note": "Covers volatility-based position sizing in the context of systematic strategies. Includes analysis of ATR-normalized sizing vs. fixed-dollar sizing across multiple asset classes."
+      },
+      {
+        "authors": "Kaufman, P.J.",
+        "year": 2013,
+        "title": "Trading Systems and Methods (5th Edition)",
+        "publisher": "Wiley",
+        "note": "Comprehensive treatment of volatility-adjusted position sizing, including ATR-based methods. Compares fixed fractional, percent-risk, and volatility-parity approaches. Shows volatility-adjusted sizing reduces max drawdown by 20-35% vs equal-dollar sizing."
+      },
+      {
+        "authors": "Vince, R.",
+        "year": 1990,
+        "title": "Portfolio Management Formulas: Mathematical Trading Methods for the Futures, Options, and Stock Markets",
+        "publisher": "Wiley",
+        "note": "Optimal f framework for position sizing. Mathematically rigorous but impractical at full optimal f due to extreme drawdowns (50-85%). Fractional f (f/2 or f/4) often recommended in practice."
+      },
+      {
+        "authors": "Marwood, D.",
+        "year": 2021,
+        "title": "Position Sizing and Stop Loss Backtests for Stock Trading",
+        "note": "Backtested ATR-based stops and position sizing on US equities 2000-2020. Found that 2-3x ATR stops with volatility-adjusted sizing outperformed fixed-percentage stops on risk-adjusted basis. Evidence supporting the 15% trailing stop recommendation."
+      }
+    ]
+  },
+  "academic_evidence": {
+    "key_findings": [
+      {
+        "finding": "ATR-based sizing equalizes risk contribution across positions regardless of price level or inherent volatility",
+        "detail": "The core insight: a $20 stock with ATR of $2 (10% of price) is fundamentally different from a $200 stock with ATR of $4 (2% of price). Equal dollar positions in each produce wildly different risk exposures. ATR-based sizing normalizes this by making the dollar risk per position constant. Formula: position_size_shares = dollar_risk_per_trade / (N * ATR), where N is the ATR multiplier used for the stop. With a 2.5x ATR stop: position_size = dollar_risk / (2.5 * ATR_14).",
+        "source": "Van Tharp (1998), Turtle Trading Rules (1983)"
+      },
+      {
+        "finding": "Percent-risk model: risk 0.5-2% of equity per trade is the practitioner consensus range",
+        "detail": "Van Tharp's percent-risk model sets position size as: shares = (account_equity * risk_percent) / (entry_price - stop_price). For a $50,000 account risking 1% with a stop $5 below entry: shares = ($50,000 * 0.01) / $5 = 100 shares. The 0.5-2% range is widely adopted across systematic trading literature. Below 0.5% produces positions too small to matter; above 2% risks excessive drawdowns in losing streaks. At 1% risk per trade, a 10-trade losing streak (which occurs roughly once per 100-trade sequence at 50% win rate) results in approximately 9.6% drawdown rather than catastrophic loss.",
+        "source": "Van Tharp (1998, 2008)"
+      },
+      {
+        "finding": "ATR-based risk parity produces higher Sharpe ratios than equal-weight allocation",
+        "detail": "Clenow (2015) backtested a momentum strategy on US equities (S&P 500 universe, 1999-2014) using ATR-based risk parity vs equal-weight. Risk parity sizing improved the Sharpe ratio by approximately 0.15-0.25 relative to equal-weight, primarily by reducing portfolio volatility rather than increasing returns. The improvement comes from preventing high-volatility stocks from dominating portfolio variance.",
+        "source": "Clenow (2015)"
+      },
+      {
+        "finding": "The Turtle system proved ATR-based sizing works across asset classes over decades",
+        "detail": "The original Turtle traders (1983-1988) used ATR ('N') to size positions across approximately 20 futures markets — bonds, currencies, commodities, equity indices. Each unit risked approximately 1% of account equity per ATR move. Pyramiding up to 4 units (4% risk) was allowed for strongly trending positions. Maximum 12 units in a single direction across correlated markets. The system produced compound annual returns of approximately 80% over the training period, though with significant drawdowns (35-40%). The ATR sizing was considered the key innovation, not the entry signals.",
+        "source": "Turtle Trading Rules, Faith (2007)"
+      },
+      {
+        "finding": "Volatility clustering means ATR adapts position size to changing market conditions automatically",
+        "detail": "Volatility is autocorrelated (GARCH effects): high-volatility periods tend to persist, as do low-volatility periods. ATR(14) captures this regime-dependent volatility. During high-volatility periods, ATR expands, automatically reducing position sizes. During calm periods, ATR contracts, allowing larger positions. This is a natural form of dynamic risk management — the system becomes more conservative precisely when the market is most dangerous.",
+        "source": "Wilder (1978), Kestner (2003)"
+      },
+      {
+        "finding": "The interaction between ATR-based stops and position sizing creates a natural risk budget",
+        "detail": "When the stop loss is defined as N * ATR below entry, and position size is defined as dollar_risk / (N * ATR), the two formulas interlock: the maximum loss per position is exactly dollar_risk regardless of the stock's volatility or price. This is the key elegance of the approach. A volatile biotech stock ($5 ATR on a $50 price) gets a small position; a stable utility ($1 ATR on a $50 price) gets a larger position. Both risk the same dollar amount if stopped out.",
+        "source": "Van Tharp (1998), Clenow (2013)"
+      },
+      {
+        "finding": "The 15% hard cap on stop distance creates a floor on position size for high-volatility stocks",
+        "detail": "When a system caps maximum stop distance at 15% of entry price, the effective stop for low-volatility stocks (where 2.5 * ATR < 15% of price) is the ATR-based stop and positions can be larger. For high-volatility stocks where 2.5 * ATR > 15% of price, the 15% cap binds and position size becomes: shares = dollar_risk / (0.15 * entry_price). The cap prevents excessively wide stops. Stocks with ATR(14) > 6% of price will hit the 15% cap (since 2.5 * 6% = 15%). In the S&P 500, most large-cap stocks have ATR/price between 1.5% and 5%, so the cap binds only for the most volatile names.",
+        "source": "System design specification, Van Tharp (2008)"
+      },
+      {
+        "finding": "Percent-volatility vs percent-risk: two distinct ATR-based sizing models",
+        "detail": "Van Tharp's percent-volatility model: shares = (account_equity * volatility_percent) / ATR_14. This does NOT reference the stop loss — it simply equalizes ATR-dollar exposure per position. The percent-risk model: shares = (account_equity * risk_percent) / (entry - stop). For systems with defined stops, percent-risk is preferred because it creates a direct linkage between position size and maximum loss. The percent-volatility model is more appropriate for systems without fixed stops (e.g., time-based exits, rebalancing-based exits).",
+        "source": "Van Tharp (2008)"
+      },
+      {
+        "finding": "Empirical CTA evidence confirms volatility-targeted sizing improves risk-adjusted returns",
+        "detail": "Studies of managed futures (CTA) fund performance show that volatility-targeted position sizing improves Sharpe ratios by 0.1 to 0.3 compared to equal-dollar position sizing, primarily through drawdown reduction rather than return enhancement. The improvement is most pronounced during high-volatility regimes when ATR-based sizing automatically reduces exposure.",
+        "source": "Kaufman (2013), Kestner (2003)"
+      }
+    ],
+    "methodology": "Van Tharp's work is primarily practitioner-driven, based on Monte Carlo simulation across thousands of synthetic trade sequences with varying win rates (40-60%) and payoff ratios (1:1 to 3:1). Clenow's backtests use point-in-time S&P 500 membership data with daily resolution over 15+ year periods. The Turtle Trading results are live trading results from 1983-1988 subsequently backtested across longer periods. Kestner (2003) uses systematic backtests across equities, futures, and forex. Kaufman (2013) compares sizing methods using the same entry/exit signals with different money management overlays. Wilder's ATR definition (1978) is purely technical/mathematical.",
+    "sample_details": "Clenow (2015): S&P 500 constituents, 1999-2014, daily data. Turtle Trading: approximately 20 futures markets, 1983-1988 live, extended backtests to 2000s. Van Tharp simulations: synthetic trade sequences calibrated to various win rates and payoff ratios, typically 1,000-10,000 trade sequences. Kaufman (2013): US equities and futures, 1990-2012. Marwood (2021): US equities, 2000-2020, daily data."
+  },
+  "application_to_system": {
+    "system_context": "Weekly S&P 500 scoring system selecting top 5 stocks, scores 1-10, with entry timing classification (Buy Now/Watch Zone/Pass), initial stop at max(entry - 2.5x ATR(14), SMA50 x 0.99) capped at 15% loss, trailing stop at 15% below running high after 10% gain. Personal investor, concentrated 5-stock portfolio.",
+    "recommended_approach": "Use Van Tharp's percent-risk model as the primary position sizing method. This is the natural fit because the system already defines stops in ATR terms (2.5x ATR with 15% cap), and the percent-risk formula directly bridges stop placement and position size. Recommended base risk per trade: 1.5% of portfolio equity. This means each Buy Now position risks at most $750 on a $50,000 portfolio if stopped out at the initial stop. The ATR-based sizing then determines how many shares to buy given that fixed dollar risk and the specific stop distance for each stock. Higher-volatility stocks automatically get smaller positions; lower-volatility stocks get larger positions. The 15% hard cap on stops means the minimum position size for any stock is dollar_risk / (0.15 * entry_price). For score-based differentiation, modulate risk_percent by score tier: top-decile scores (8.0+) get 2.0% risk per trade, mid-range (7.0-7.9) get 1.5%, and lower-scoring Buy Now picks (below 7.0) get 1.0%. Watch Zone stocks receive zero allocation until they transition to Buy Now. Apply a hard cap of 30% of portfolio per position to prevent excessive concentration even when stops are tight. Monitor total portfolio heat (sum of all position risks) — should not exceed 10% of equity for a personal investor.",
+    "sizing_formula": {
+      "name": "ATR Percent-Risk Position Sizing",
+      "inputs": {
+        "portfolio_equity": "Total portfolio value in dollars",
+        "risk_percent": "Percentage of equity risked per trade (base: 1.5%, modulated by score tier)",
+        "entry_price": "Price at which the stock will be purchased",
+        "atr_14": "14-period Average True Range of the stock (daily bars)",
+        "sma_50": "50-day simple moving average of the stock",
+        "score": "Stock's final composite score (1.0-10.0), used to modulate risk_percent"
+      },
+      "steps": [
+        "Step 1: Determine risk_percent based on score tier. If score >= 8.0: risk_percent = 0.020 (2%). If 7.0 <= score < 8.0: risk_percent = 0.015 (1.5%). If score < 7.0: risk_percent = 0.010 (1%).",
+        "Step 2: Compute dollar risk. dollar_risk = portfolio_equity * risk_percent.",
+        "Step 3: Compute ATR-based stop price. atr_stop = entry_price - (2.5 * atr_14).",
+        "Step 4: Compute SMA-based stop price. sma_stop = sma_50 * 0.99.",
+        "Step 5: Select initial stop — take the higher (tighter) of the two. initial_stop = max(atr_stop, sma_stop).",
+        "Step 6: Apply 15% hard cap. stop_floor = entry_price * 0.85. If initial_stop < stop_floor, set initial_stop = stop_floor and flag 'WIDE STOP — reduce position size'.",
+        "Step 7: Compute per-share risk. per_share_risk = entry_price - initial_stop.",
+        "Step 8: Compute position size in shares. shares = floor(dollar_risk / per_share_risk).",
+        "Step 9: Compute position value. position_value = shares * entry_price.",
+        "Step 10: Apply maximum position cap. If position_value > 0.30 * portfolio_equity, reduce shares to floor((0.30 * portfolio_equity) / entry_price).",
+        "Step 11: If total allocated across all Buy Now positions exceeds portfolio_equity, scale all positions proportionally so total does not exceed 95% of equity (keep 5% cash buffer)."
+      ],
+      "output": "Number of shares to purchase for each stock, with exact dollar risk per position and total portfolio allocation percentage."
+    },
+    "example_calculation": {
+      "portfolio_value": 50000,
+      "base_risk_percent": 0.015,
+      "stocks": [
+        {
+          "ticker": "AAPL",
+          "score": 8.5,
+          "entry_timing": "Buy Now",
+          "entry_price": 185.00,
+          "atr_14": 4.20,
+          "sma_50": 180.00,
+          "risk_percent": "0.020 (score >= 8.0)",
+          "dollar_risk": "$50,000 * 0.020 = $1,000",
+          "atr_stop": "185.00 - (2.5 * 4.20) = 185.00 - 10.50 = $174.50",
+          "sma_stop": "180.00 * 0.99 = $178.20",
+          "initial_stop": "max(174.50, 178.20) = $178.20 (SMA-based stop is tighter)",
+          "stop_distance_pct": "(185.00 - 178.20) / 185.00 = 3.68%",
+          "per_share_risk": "185.00 - 178.20 = $6.80",
+          "shares_raw": "floor(1000 / 6.80) = 147 shares",
+          "position_value_raw": "147 * 185.00 = $27,195 (54.4% — exceeds 30% cap)",
+          "shares_capped": "floor(50000 * 0.30 / 185.00) = 81 shares",
+          "final_position_value": "81 * 185.00 = $14,985 (30.0%)",
+          "actual_dollar_risk": "81 * 6.80 = $550.80 (1.10% of equity)",
+          "note": "Position cap bound — risk per trade reduced from 2.0% target to 1.1% due to tight stop and cap interaction"
+        },
+        {
+          "ticker": "NVDA",
+          "score": 9.1,
+          "entry_timing": "Buy Now",
+          "entry_price": 450.00,
+          "atr_14": 25.00,
+          "sma_50": 420.00,
+          "risk_percent": "0.020 (score >= 8.0)",
+          "dollar_risk": "$50,000 * 0.020 = $1,000",
+          "atr_stop": "450.00 - (2.5 * 25.00) = 450.00 - 62.50 = $387.50",
+          "sma_stop": "420.00 * 0.99 = $415.80",
+          "initial_stop": "max(387.50, 415.80) = $415.80 (SMA-based stop is tighter)",
+          "stop_distance_pct": "(450.00 - 415.80) / 450.00 = 7.60%",
+          "per_share_risk": "450.00 - 415.80 = $34.20",
+          "shares_raw": "floor(1000 / 34.20) = 29 shares",
+          "position_value_raw": "29 * 450.00 = $13,050 (26.1%)",
+          "shares_capped": "29 shares (below 30% cap)",
+          "final_position_value": "$13,050 (26.1%)",
+          "actual_dollar_risk": "29 * 34.20 = $991.80 (1.98% of equity)",
+          "note": "Higher volatility naturally produces smaller position despite highest score"
+        },
+        {
+          "ticker": "CAT",
+          "score": 7.6,
+          "entry_timing": "Buy Now",
+          "entry_price": 310.00,
+          "atr_14": 12.00,
+          "sma_50": 295.00,
+          "risk_percent": "0.015 (7.0 <= score < 8.0)",
+          "dollar_risk": "$50,000 * 0.015 = $750",
+          "atr_stop": "310.00 - (2.5 * 12.00) = 310.00 - 30.00 = $280.00",
+          "sma_stop": "295.00 * 0.99 = $292.05",
+          "initial_stop": "max(280.00, 292.05) = $292.05 (SMA-based stop is tighter)",
+          "stop_distance_pct": "(310.00 - 292.05) / 310.00 = 5.79%",
+          "per_share_risk": "310.00 - 292.05 = $17.95",
+          "shares_raw": "floor(750 / 17.95) = 41 shares",
+          "position_value_raw": "41 * 310.00 = $12,710 (25.4%)",
+          "shares_capped": "41 shares (below 30% cap)",
+          "final_position_value": "$12,710 (25.4%)",
+          "actual_dollar_risk": "41 * 17.95 = $735.95 (1.47% of equity)"
+        },
+        {
+          "ticker": "XOM",
+          "score": 7.2,
+          "entry_timing": "Buy Now",
+          "entry_price": 105.00,
+          "atr_14": 3.80,
+          "sma_50": 100.00,
+          "risk_percent": "0.015 (7.0 <= score < 8.0)",
+          "dollar_risk": "$50,000 * 0.015 = $750",
+          "atr_stop": "105.00 - (2.5 * 3.80) = 105.00 - 9.50 = $95.50",
+          "sma_stop": "100.00 * 0.99 = $99.00",
+          "initial_stop": "max(95.50, 99.00) = $99.00 (SMA-based stop is tighter)",
+          "stop_distance_pct": "(105.00 - 99.00) / 105.00 = 5.71%",
+          "per_share_risk": "105.00 - 99.00 = $6.00",
+          "shares_raw": "floor(750 / 6.00) = 125 shares",
+          "position_value_raw": "125 * 105.00 = $13,125 (26.3%)",
+          "shares_capped": "125 shares (below 30% cap)",
+          "final_position_value": "$13,125 (26.3%)",
+          "actual_dollar_risk": "125 * 6.00 = $750.00 (1.50% of equity)"
+        },
+        {
+          "ticker": "LLY",
+          "score": 7.0,
+          "entry_timing": "Watch Zone",
+          "entry_price": "N/A",
+          "atr_14": "N/A",
+          "sma_50": "N/A",
+          "risk_percent": "N/A — Watch Zone, no allocation",
+          "dollar_risk": "$0",
+          "shares_raw": 0,
+          "final_position_value": "$0 (0.0%)",
+          "actual_dollar_risk": "$0"
+        }
+      ],
+      "summary": "Total allocated: $14,985 + $13,050 + $12,710 + $13,125 = $53,870 (107.7%). Exceeds portfolio equity, so Step 11 scaling applies: scale factor = (50,000 * 0.95) / 53,870 = 0.882. Final allocations after scaling: AAPL 71 shares ($13,135, 26.3%), NVDA 25 shares ($11,250, 22.5%), CAT 36 shares ($11,160, 22.3%), XOM 110 shares ($11,550, 23.1%). Cash: $2,905 (5.8%). Total dollar at risk if all stops hit simultaneously: AAPL $482.80, NVDA $855, CAT $646.20, XOM $660 = $2,644 (5.3% of equity). Key observations: (1) NVDA with the highest score but highest volatility gets a smaller dollar allocation than AAPL, which demonstrates ATR-based sizing working correctly. (2) The position cap bound only for AAPL (tight stop produced a large raw position). (3) Total portfolio heat of 5.3% is well within Van Tharp's recommended 15-20% ceiling for personal investors. (4) The SMA-based stop was tighter than the ATR stop in all four cases, common when stocks trade near their 50-day MA."
+    }
+  },
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      {
+        "source": "Van K. Tharp — International Institute of Trading Mastery",
+        "detail": "Van Tharp spent 30+ years coaching traders and studying position sizing. His core teaching: position sizing is the single most important factor in system performance, more important than entry signals or indicator selection. Demonstrated through Monte Carlo simulation that identical entry/exit rules with different position sizing algorithms produce returns ranging from bankruptcy to exceptional performance. His percent-risk model (risk a fixed % of equity per trade, size by stop distance) became the industry standard for systematic traders."
+      },
+      {
+        "source": "Andreas Clenow — ACIES Asset Management",
+        "detail": "Clenow, a hedge fund manager, adapted managed futures risk parity sizing for equity momentum strategies. His approach: target a fixed risk contribution per position using ATR. For a 20-stock portfolio targeting 10% annual portfolio volatility, each position contributes 0.5% risk. Position size = (0.005 * portfolio) / (ATR_20 * point_value). Backtested 1999-2014 on S&P 500 momentum, showed approximately 12-15% CAGR with max drawdown of approximately 23-25% vs buy-and-hold drawdown of approximately 55%."
+      },
+      {
+        "source": "Curtis Faith — Way of the Turtle (2007)",
+        "detail": "Faith was the most successful of the original Turtle traders. Documented the ATR-based unit sizing in full detail: 1 unit = 1% risk / (ATR * dollar_per_point). The Turtles sized every market identically using ATR normalization — a position in volatile crude oil was naturally smaller than a position in stable T-bonds. The system achieved compound annual returns exceeding 80% during 1983-1988."
+      },
+      {
+        "source": "Perry Kaufman — Trading Systems and Methods (5th ed., 2013)",
+        "detail": "Kaufman's comprehensive reference covers ATR-based sizing extensively. He compares fixed fractional, percent-risk, and volatility-parity approaches using the same trade signals. Key finding: volatility-adjusted sizing reduces maximum drawdown by 20-35% compared to equal-dollar sizing while sacrificing only 5-10% of total return."
+      },
+      {
+        "source": "Nick Radge — Unholy Grails (2012)",
+        "detail": "Radge, an Australian systematic trader, advocates ATR-based sizing for trend-following equity systems. Backtested on ASX equities over 20+ years: 1% risk per trade with 3x ATR stops on a 20-stock portfolio produced Sharpe ratios of 0.8-1.1 with max drawdowns of 20-30%. Equal-dollar sizing on the same signals produced Sharpe of 0.5-0.7 with drawdowns of 35-45%."
+      },
+      {
+        "source": "Kevin Davey — Building Winning Algorithmic Trading Systems (2014)",
+        "detail": "Davey, World Cup Trading Championship winner, uses percent-risk ATR sizing as his default approach. Recommends starting with 1% risk per trade for live trading and scaling up only after proving the system works. Key practical insight: ATR-based sizing makes backtest results more realistic because position sizes adapt to actual volatility at the time of each trade."
+      },
+      {
+        "source": "Ernie Chan — Algorithmic Trading (2013)",
+        "detail": "Chan covers practical implementation of volatility-based sizing for systematic strategies. Recommends combining ATR-based sizing with Kelly-based scaling for optimal risk-adjusted results. Notes that ATR sizing and Kelly sizing are complementary — ATR normalizes risk across positions while Kelly determines overall leverage."
+      }
+    ],
+    "backtest_results": [
+      {
+        "description": "Clenow (2015): ATR risk parity vs equal-weight on S&P 500 momentum, 1999-2014",
+        "results": "ATR risk parity sizing: CAGR approximately 12-15%, max drawdown approximately 23-25%, Sharpe approximately 0.7-0.85. Equal-weight sizing: CAGR approximately 10-13%, max drawdown approximately 35%, Sharpe approximately 0.5-0.6. Risk parity reduced drawdown by approximately 10 percentage points while sacrificing modest CAGR. Improvement most pronounced during 2008-2009 when ATR-based sizing automatically reduced exposure."
+      },
+      {
+        "description": "Turtle Trading live results, 1983-1988, using ATR unit sizing on diversified futures",
+        "results": "Compound annual returns exceeding 80% over the training period. Maximum drawdown approximately 35-40%. ATR-based unit sizing was essential — without it, some markets would have produced outsized gains but also devastating drawdowns. The 1% per unit risk across approximately 20 markets created a naturally diversified portfolio."
+      },
+      {
+        "description": "Kaufman (2013): ATR-adjusted vs. fixed-dollar sizing on trend-following equity system, 1990-2012",
+        "results": "ATR-adjusted sizing: CAGR approximately 12-13%, max drawdown approximately 22%, Sharpe approximately 0.72. Fixed-dollar sizing: CAGR approximately 14%, max drawdown approximately 38%, Sharpe approximately 0.55. ATR sizing gave up approximately 1-2% annual return but reduced max drawdown by approximately 16 percentage points. Sharpe ratio improved by approximately 0.17."
+      },
+      {
+        "description": "Interaction with 2.5x ATR stop and 15% hard cap — analytical result for S&P 500 stocks",
+        "results": "For typical S&P 500 large-cap stocks, ATR(14) as a percentage of price ranges from 1.5% (low-vol utilities, consumer staples) to 5-6% (high-vol tech, biotech). With a 2.5x ATR stop: low-vol stocks have stops at 3.75% below entry, high-vol stocks at 12.5-15%. The 15% cap binds only for stocks with ATR > 6% of price. For a 5-stock portfolio risking 1.5% per trade: total risk if all stops hit = 7.5% of equity. This is within acceptable bounds for a personal investor (Van Tharp recommends keeping total portfolio heat below 15-20%)."
+      },
+      {
+        "description": "Radge (2012): ATR sizing vs equal-dollar on ASX momentum system, 1993-2011",
+        "results": "ATR sizing (1% risk, 3x ATR stop): Sharpe approximately 0.85-1.1, max drawdown approximately 20-30%, CAGR approximately 15-18%. Equal-dollar: Sharpe approximately 0.5-0.7, max drawdown approximately 35-45%, CAGR approximately 12-15%. ATR sizing outperformed by approximately 3-5% CAGR and reduced drawdown substantially."
+      }
+    ],
+    "implementation_pitfalls": [
+      {
+        "pitfall": "Using ATR calculated over too short a period",
+        "detail": "ATR(14) is the standard, but some implementations use shorter lookbacks (5-day, 10-day) which are more responsive but noisier. During earnings weeks or around major events, short-lookback ATR can spike temporarily, causing excessively small positions that then miss the move. ATR(14) on daily data is the recommended balance between responsiveness and stability for weekly rebalancing systems."
+      },
+      {
+        "pitfall": "Not accounting for gap risk in ATR-based stops",
+        "detail": "ATR measures typical intra-day and day-to-day price movement, but stocks can gap through stop levels (especially around earnings or macro events). An ATR-based stop at $95 does not guarantee you exit at $95 — the stock could open at $88 after bad earnings. Actual realized risk can exceed the theoretical dollar_risk by 1.5-2x. For a weekly system checking only on Sundays, gap risk is even higher."
+      },
+      {
+        "pitfall": "Position size concentration when ATR is very low",
+        "detail": "In low-volatility environments or for very stable stocks (utilities, consumer staples), ATR can be unusually small. The percent-risk formula then produces very large positions (50-70% of portfolio for a single stock). Without a position cap (e.g., 30% of portfolio), one low-ATR stock could dominate the portfolio. Always impose a hard maximum position size as a percentage of portfolio value, independent of the ATR calculation."
+      },
+      {
+        "pitfall": "Ignoring the SMA-based stop component in position sizing",
+        "detail": "The system uses max(entry - 2.5*ATR, SMA50 * 0.99) as the stop. When the SMA50 stop is tighter than the ATR stop (common when a stock is trading close to its 50-day MA), per-share risk is smaller and ATR-based sizing produces a larger position. The sizing formula must use the actual final stop level, not just the ATR component in isolation."
+      },
+      {
+        "pitfall": "Confusing percent-risk with percent-volatility models",
+        "detail": "Percent-risk: shares = dollar_risk / (entry - stop). Percent-volatility: shares = (equity * vol_target) / ATR. They are different. Percent-risk anchors to the actual stop loss and guarantees a maximum dollar loss (barring gaps). Percent-volatility targets a risk contribution but does not directly cap loss on any single trade. For systems with defined stops (like this one), percent-risk is the correct model."
+      },
+      {
+        "pitfall": "Correlation blindness in concentrated portfolios",
+        "detail": "Five S&P 500 stocks are often 0.4-0.7 correlated. Risking 1.5-2% each (7.5-10% total nominal risk) can produce 5-8% actual portfolio drawdown on a single correlated selloff day. If 3+ positions are in the same sector, effective risk is even higher. Monitor sector concentration and consider reducing per-position risk when holdings are correlated."
+      },
+      {
+        "pitfall": "Cash drag from ATR-based sizing with position caps",
+        "detail": "With ATR-based sizing and a 30% position cap, a $50,000 portfolio with 5 positions may only deploy $35-45K. The remaining cash earns money market rates. This is acceptable for a conservative system but will create tracking error versus a fully invested benchmark."
+      },
+      {
+        "pitfall": "Do not resize positions when trailing stop replaces initial stop",
+        "detail": "When the trailing stop activates after a 10% gain, actual risk on the position changes. However, you should NOT sell shares to resize the position. The initial sizing is a one-time calculation at entry. The trailing stop changes the exit level, not the position size. Resizing would mean selling winners, which defeats the purpose of letting winners run."
+      }
+    ]
+  },
+  "sources": {
+    "academic_urls": [
+      "https://www.amazon.com/Trade-Your-Way-Financial-Freedom/dp/007147871X",
+      "https://www.amazon.com/Portfolio-Management-Formulas-Mathematical-Trading/dp/0471527564",
+      "https://www.amazon.com/Trading-Systems-Methods-Wiley/dp/1118043561",
+      "https://www.amazon.com/Quantitative-Trading-Strategies-Harnessing-Power/dp/0071436030"
+    ],
+    "practitioner_urls": [
+      "https://www.amazon.com/Stocks-Move-Beating-Market-Momentum/dp/1511466146",
+      "https://www.amazon.com/Following-Trend-Diversified-Managed-Futures/dp/1118410858",
+      "https://www.amazon.com/Way-Turtle-Methods-Ordinary-Legendary/dp/007148664X",
+      "https://www.vantharp.com/position-sizing",
+      "https://www.amazon.com/Building-Winning-Algorithmic-Trading-Systems/dp/1118778987",
+      "https://www.amazon.com/Algorithmic-Trading-Winning-Strategies-Rationale/dp/1118460146",
+      "https://bigpicture.typepad.com/comments/files/turtlerules.pdf",
+      "https://www.investopedia.com/articles/trading/09/position-sizing.asp"
+    ]
+  },
+  "uncertain": [
+    "academic_urls",
+    "practitioner_urls",
+    "sample_details",
+    "backtest_results"
+  ]
+}

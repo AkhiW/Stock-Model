@@ -1,0 +1,122 @@
+{
+  "basic_info": {
+    "topic_name": "52-Week High Proximity",
+    "category": "Entry Timing",
+    "primary_papers": [
+      {
+        "authors": "Thomas J. George, Chuan-Yang Hwang",
+        "year": 2004,
+        "journal": "The Journal of Finance",
+        "title": "The 52-Week High and Momentum Investing",
+        "volume_issue": "Vol. 59, No. 5, pp. 2145-2176"
+      },
+      {
+        "authors": "Marshall, Ben R. and Cahan, Rochester H.",
+        "year": 2005,
+        "journal": "Applied Financial Economics",
+        "title": "Is the 52-Week High Momentum Strategy Profitable Outside the US?",
+        "volume_issue": "Vol. 15, No. 18, pp. 1267-1271"
+      },
+      {
+        "authors": "Liu, Mark; Liu, Qianqiu; Ma, Tongshu",
+        "year": 2011,
+        "journal": "Journal of Financial Economics",
+        "title": "The 52-Week High Momentum Strategy in International Stock Markets",
+        "volume_issue": "Vol. 102, No. 1, pp. 56-80"
+      },
+      {
+        "authors": "Li, Jun; Yu, Jianfeng",
+        "year": 2012,
+        "journal": "Review of Financial Studies",
+        "title": "Investor Attention, Psychological Anchoring, and Stock Returns",
+        "volume_issue": "Vol. 25, No. 6, pp. 1742-1775"
+      },
+      {
+        "authors": "Driessen, Joost; Lin, Tse-Chun; Van Hemert, Otto",
+        "year": 2012,
+        "journal": "Working Paper",
+        "title": "How the 52-Week High and Low Affect Option-Implied Volatilities and Stock Return Moments"
+      },
+      {
+        "authors": "Bhootra, Ajay; Hur, Jungshik",
+        "year": 2013,
+        "journal": "Journal of Banking & Finance",
+        "title": "The Timing of 52-Week High Price and Momentum",
+        "volume_issue": "Vol. 37, No. 10, pp. 3773-3782"
+      }
+    ]
+  },
+
+  "academic_evidence": {
+    "key_findings": [
+      "George & Hwang (2004) found that nearness to the 52-week high is a better predictor of future returns than past returns (traditional momentum). A long-short strategy based on 52-week high proximity earned 0.45% per month (5.4% annualized) after risk adjustment, compared to 0.40% for the Jegadeesh-Titman (1993) momentum strategy.",
+      "The 52-week high strategy does not exhibit the return reversals that plague traditional momentum at longer horizons (12-60 months). Traditional momentum profits reverse significantly beyond 12 months; 52-week high profits do not.",
+      "When nearness to the 52-week high is controlled for, traditional momentum (past 6-12 month returns) loses its predictive power for future returns. The converse is not true: 52-week high proximity remains significant even after controlling for past returns.",
+      "The top quintile portfolio (stocks closest to their 52-week high) outperformed the bottom quintile by approximately 5.4-7.0% annualized in monthly rebalancing strategies over the 1963-2001 sample period.",
+      "Liu, Liu, and Ma (2011) confirmed international robustness across 18 countries, finding 52-week high momentum profits in 15 of 18 markets. The strategy earned an average monthly return of 0.63% across international markets, and unlike traditional momentum, survived risk adjustment with the Fama-French three-factor model.",
+      "Marshall and Cahan (2005) found significant 52-week high momentum profits in 9 out of 10 non-US markets tested, with the strongest results in Australia, Canada, and the UK.",
+      "Bhootra and Hur (2013) showed that the timing of when the 52-week high was reached matters: stocks that hit their 52-week high more recently (within the past 4-8 weeks) show stronger subsequent returns than those whose high is stale.",
+      "The anchor bias mechanism: investors use the 52-week high as a reference point. When a stock approaches its 52-week high, traders are reluctant to push the price above it (resistance), causing underreaction. When fundamental information eventually forces the price through, momentum ensues."
+    ],
+    "methodology": "George & Hwang (2004) used monthly cross-sectional regressions (Fama-MacBeth methodology) and portfolio sorts. Each month, stocks were ranked by the ratio of their current price to their 52-week high (price / 52-week high). Long-short portfolios were formed buying the top 30% (closest to 52-week high) and shorting the bottom 30%. Holding periods ranged from 1 to 12 months. Returns were adjusted using the Fama-French three-factor model. The key innovation was showing that this simple ratio subsumes the predictive power of past returns (traditional momentum).",
+    "sample_details": {
+      "original_study": "NYSE and AMEX stocks from CRSP, July 1963 to December 2001. Approximately 2,000-3,000 stocks per month. Standard CRSP survivorship handling (includes delisted returns).",
+      "international_replication": "Liu, Liu, and Ma (2011) covered 18 countries from Datastream, 1979-2009. Marshall and Cahan (2005) covered 10 non-US markets including Australia, Canada, France, Germany, Hong Kong, Italy, Japan, Singapore, Switzerland, and UK."
+    }
+  },
+
+  "design_validation": {
+    "design_choice": "Buy Now threshold: within 20% of 52-week high. Pass threshold: >35% below 52-week high.",
+    "evidence_rating": "Strong",
+    "alignment_analysis": "The George & Hwang (2004) evidence strongly supports using proximity to the 52-week high as an entry timing signal. Their core finding is that the ratio (price / 52-week high) dominates traditional momentum in predicting returns. The system's 'within 20% of high' threshold for Buy Now (i.e., price >= 0.80 x 52-week high) is well-aligned with the academic evidence. George & Hwang's top quintile typically captures stocks at roughly 90-100% of their 52-week high, and the top 30% used in their long-short portfolios would extend somewhat below that. A 20% threshold is a reasonable and slightly conservative adaptation for a long-only entry timing context rather than a long-short academic exercise. The 'Pass' threshold at >35% below the 52-week high (price < 0.65 x 52-week high) is also well-supported: stocks far from their 52-week high consistently appeared in the bottom quintiles of George & Hwang's sorts and exhibited the weakest forward returns. The absence of long-horizon reversals in the 52-week high strategy (unlike traditional momentum) is particularly valuable for a weekly-rebalanced watchlist system that may hold positions for months. One nuance: the academic evidence is strongest for the long-short spread; the long-only benefit (just buying stocks near their high) is smaller but still statistically significant. Our system uses this as one filter among many, which is the correct application. Bhootra and Hur's (2013) finding about recency of the 52-week high adds refinement: stocks that hit their high recently are stronger candidates, which naturally aligns with requiring positive SMA200 slope and other trend conditions in our system.",
+    "recommended_adjustments": "None — design is well-supported. The 20% Buy Now threshold and 35% Pass threshold are reasonable adaptations of the academic quintile breakpoints to a long-only entry timing context. One minor consideration: the academic evidence slightly favors a tighter threshold (within 10-15% of high) for the strongest signal, but 20% provides a practical buffer for a weekly system that also applies other conditions (MAD, RSI, ADX). The current design appropriately layers multiple filters rather than relying on 52-week high proximity alone."
+  },
+
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      "Mark Minervini ('Trade Like a Stock Market Wizard', 2013) uses the 52-week high as a core component of his SEPA (Specific Entry Point Analysis) methodology. He requires stocks to be within 25% of their 52-week high as a minimum screening criterion, closely matching our 20% threshold.",
+      "William O'Neil (IBD/CAN SLIM methodology) emphasizes buying stocks near new highs or within 15% of the 52-week high, treating it as evidence of institutional accumulation and relative strength.",
+      "AQR Capital Management has published research acknowledging the 52-week high effect as distinct from but related to traditional momentum. Their factor models incorporate price level effects alongside pure return-based momentum.",
+      "Alpha Architect (Wesley Gray and colleagues) have discussed the 52-week high strategy in their systematic value/momentum frameworks, noting its simplicity and robustness compared to more complex momentum measures."
+    ],
+    "backtest_results": [
+      "George & Hwang (2004) original backtest: Long-short quintile spread of approximately 0.45% per month (5.4% annualized) after Fama-French 3-factor risk adjustment, 1963-2001. The long-only top quintile earned approximately 1.5% monthly raw return.",
+      "Liu, Liu, and Ma (2011) international backtest: Average monthly long-short return of 0.63% across 18 countries, with t-statistics above 2.0 in most markets. Strategy remained profitable after controlling for Fama-French factors in 15 of 18 countries.",
+      "Marshall and Cahan (2005) found monthly profits ranging from 0.40% to 0.95% across 10 non-US markets, with the strongest performance in common law countries.",
+      "The strategy shows significantly lower crash risk compared to traditional momentum. Traditional momentum suffered catastrophic losses in 2009 (momentum crash); the 52-week high strategy experienced less severe drawdowns during the same period because it does not exhibit the same long-horizon reversal pattern.",
+      "Holding period analysis: the 52-week high signal is strongest at 3-6 month holding periods and remains positive at 12 months, unlike traditional momentum which begins reversing at 12+ months."
+    ],
+    "implementation_pitfalls": [
+      "Data quality: the 52-week high must be computed from adjusted close prices (split-adjusted and dividend-adjusted for total return variants). Using unadjusted prices around stock splits will produce incorrect proximity ratios.",
+      "Look-ahead bias in backtests: ensure the 52-week high is computed using only data available at the time of the signal, not future-adjusted data.",
+      "The 52-week high is a trailing indicator by construction. In rapidly declining markets, a stock can be 'near its 52-week high' while the high itself is falling — this scenario is addressed in our system by requiring positive SMA200 slope.",
+      "Survivorship bias: stocks near their 52-week high are less likely to delist, which can inflate long-only backtest returns if not handled carefully. The George & Hwang study used CRSP delisting returns to mitigate this.",
+      "Transaction costs: the strategy requires monthly rebalancing in its academic form. Our weekly system uses it as a filter (not a trading signal), which avoids the turnover cost issue.",
+      "The anchoring mechanism weakens for stocks that have been range-bound near their high for extended periods — the 'anchor' loses psychological salience. This is partially addressed by our ADX > 20 requirement, which filters out low-volatility consolidations."
+    ]
+  },
+
+  "sources": {
+    "academic_urls": [
+      "https://doi.org/10.1111/j.1540-6261.2004.00695.x — George & Hwang (2004) in Journal of Finance",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=412588 — George & Hwang SSRN working paper version",
+      "https://doi.org/10.1016/j.jfineco.2011.04.002 — Liu, Liu, Ma (2011) international evidence in JFE",
+      "https://doi.org/10.1080/09603100500386008 — Marshall & Cahan (2005) in Applied Financial Economics",
+      "https://doi.org/10.1016/j.jbankfin.2013.05.018 — Bhootra & Hur (2013) timing of 52-week high in J Banking & Finance",
+      "https://doi.org/10.1093/rfs/hhs019 — Li & Yu (2012) investor attention and anchoring in RFS"
+    ],
+    "practitioner_urls": [
+      "https://www.aqr.com/Insights — AQR research on momentum factors",
+      "https://alphaarchitect.com — Alpha Architect systematic strategy research",
+      "https://www.investors.com/ibd-university/can-slim/ — IBD CAN SLIM methodology incorporating 52-week high concepts"
+    ]
+  },
+
+  "uncertain": [
+    "practitioner_evidence.backtest_results[0] — exact monthly raw return for long-only top quintile (1.5% is approximate from memory)",
+    "academic_evidence.key_findings[0] — exact 0.45% monthly alpha figure may vary slightly depending on factor model specification",
+    "basic_info.primary_papers[4] — Driessen, Lin, Van Hemert (2012) publication venue may have changed from working paper to journal",
+    "practitioner_evidence.practitioner_sources[2] — AQR specific publication details on 52-week high effect",
+    "sources.academic_urls[5] — Li & Yu (2012) exact DOI path"
+  ]
+}

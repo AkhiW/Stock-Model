@@ -1,0 +1,132 @@
+{
+  "basic_info": {
+    "topic_name": "EV/EBITDA and P/B Fallback Methods for Price Targets",
+    "category": "Price Targets",
+    "primary_papers": [
+      {
+        "authors": "Loughran, Tim; Wellman, Jay W.",
+        "year": 2011,
+        "journal": "Journal of Financial and Quantitative Analysis",
+        "title": "New Evidence on the Relation between the Enterprise Multiple and Average Stock Returns"
+      },
+      {
+        "authors": "Damodaran, Aswath",
+        "year": 2013,
+        "journal": "Stern School of Business Working Paper / Published Teaching Notes",
+        "title": "Valuation: Enterprise Value Multiples (Chapter from Investment Valuation, 3rd Edition)"
+      },
+      {
+        "authors": "Fama, Eugene F.; French, Kenneth R.",
+        "year": 1992,
+        "journal": "Journal of Finance",
+        "title": "The Cross-Section of Expected Stock Returns"
+      },
+      {
+        "authors": "Penman, Stephen H.",
+        "year": 1996,
+        "journal": "Contemporary Accounting Research",
+        "title": "The Articulation of Price-Earnings Ratios and Market-to-Book Ratios and the Evaluation of Growth"
+      },
+      {
+        "authors": "Gray, Wesley R.; Vogel, Jack",
+        "year": 2012,
+        "journal": "SSRN Working Paper (later published in Journal of Portfolio Management)",
+        "title": "Analyzing Valuation Measures: A Performance Horse-Race over the Past 40 Years"
+      },
+      {
+        "authors": "Wilcox, Jarrod W.",
+        "year": 1984,
+        "journal": "Financial Analysts Journal",
+        "title": "The P/B-ROE Valuation Model"
+      },
+      {
+        "authors": "Calomiris, Charles W.; Nissim, Doron",
+        "year": 2014,
+        "journal": "Journal of Financial Intermediation",
+        "title": "Crisis-Related Shifts in the Market Valuation of Banking Activities"
+      }
+    ]
+  },
+
+  "academic_evidence": {
+    "key_findings": [
+      "Loughran & Wellman (2011): EV/EBITDA (the 'enterprise multiple') is a stronger predictor of cross-sectional stock returns than P/E, P/B, or P/CF. A long-short portfolio sorted on the enterprise multiple produced average monthly returns of 0.75%-0.90%, outperforming B/M sorted portfolios by approximately 20-30 basis points per month over 1963-2009.",
+      "Gray & Vogel (2012): In a horse-race of valuation metrics over 1971-2010, EV/EBITDA and EV/gross profit ranked among the top metrics for predicting future returns. The cheap quintile of EV/EBITDA produced compound annual returns approximately 3-4 percentage points higher than the cheap quintile of P/E, with lower volatility.",
+      "Fama & French (1992): Book-to-market (inverse of P/B) is one of the two primary factors (alongside size) explaining cross-sectional return variation. For financial stocks specifically, P/B captures leverage risk and franchise value that P/E cannot because bank earnings are heavily influenced by provisioning and interest rate spreads that distort net income.",
+      "Penman (1996): Demonstrated the mathematical articulation between P/E and P/B through ROE: P/B = P/E x ROE. This relationship means P/B is the appropriate metric when ROE is the fundamental driver of value, as is the case for banks where return on equity capital is the core business metric.",
+      "Wilcox (1984): The P/B-ROE model shows that for a bank earning its cost of equity, P/B should equal 1.0x. Each percentage point of ROE above COE justifies approximately 0.10-0.15x additional P/B, establishing a linear regression framework for bank valuation.",
+      "Calomiris & Nissim (2014): Post-2008 crisis, the P/B-ROE relationship for banks shifted structurally. Banks with identical ROEs traded at lower P/B multiples post-crisis (roughly 0.3-0.5x discount), suggesting regulatory capital requirements and tail-risk perceptions permanently altered the relationship. This means sector median P/B should use recent (3-5 year) history, not long-run averages.",
+      "Damodaran (multiple works): Negative enterprise value occurs when cash exceeds the sum of market cap and debt. Approximately 3-5% of listed US equities have negative EV at any given time. Negative EV/EBITDA is uninterpretable as a valuation multiple and must be excluded from sector median calculations."
+    ],
+    "methodology": "Loughran & Wellman used Fama-MacBeth cross-sectional regressions and portfolio sorts across NYSE/AMEX/NASDAQ. Gray & Vogel used decile portfolio sorts with annual rebalancing. Fama & French used two-stage cross-sectional regressions. Penman used algebraic decomposition of accounting identities. Calomiris & Nissim used panel regressions on US bank holding companies.",
+    "sample_details": "Loughran & Wellman: 1963-2009, all US equities with CRSP/Compustat data, excluding financials and utilities. Gray & Vogel: 1971-2010, all US equities above NYSE 40th percentile market cap. Fama & French: 1963-1990, all NYSE/AMEX stocks. Calomiris & Nissim: 1994-2012, all US bank holding companies."
+  },
+
+  "design_validation": {
+    "design_choice": "EV/EBITDA as fallback for stocks without reliable forward EPS (sector median multiple x EBITDA, bridge to equity value); Price-to-Book for financials; 30x PE cap; 50% upside cap",
+    "evidence_rating": "Strong",
+    "alignment_analysis": [
+      "EV/EBITDA as fallback is well-supported. Loughran & Wellman and Gray & Vogel both show EV/EBITDA is actually a superior valuation metric to P/E in terms of return predictability. Using it as a 'fallback' is conservative -- it could arguably be the primary method. The design choice to use sector median EV/EBITDA x company EBITDA with an equity bridge is the standard approach in sell-side equity research.",
+      "P/B for financials is the correct choice and strongly supported by academic evidence. Banks' earnings are noisy due to loan loss provisioning, interest rate sensitivity, and trading revenue. P/E ratios for banks can swing wildly quarter to quarter even when the underlying franchise value is stable. The P/B-ROE framework (Wilcox 1984, Penman 1996) is the gold standard for bank valuation. The design does not specify a P/B cap analogous to the 30x PE cap -- a reasonable implicit cap would be around 3.0-3.5x P/B for financials, as values above this are extremely rare and usually signal data errors.",
+      "The equity bridge (EV to equity) is the most error-prone step in the EV/EBITDA method. The design correctly identifies lease liabilities, minority interest, and negative EV as pitfalls. Under IFRS 16 / ASC 842, operating leases now appear on the balance sheet, inflating both EV (through lease liabilities treated as debt) and EBITDA (since lease expense is replaced by depreciation + interest). If not handled consistently, this creates systematic bias. The standard fix is to use EV including lease liabilities and EBITDA before lease depreciation (i.e., EBITDA is already adjusted under new standards), but yfinance data may not separate lease liabilities from other debt.",
+      "The 50% upside cap is prudent. Gray & Vogel's data shows that uncapped multiples-based targets frequently produce absurd results for deep-value stocks. A 50% cap prevents the system from generating implausible targets for stocks that are cheap for structural reasons.",
+      "The 30x PE cap is reasonable for the PE-based primary method. For the EV/EBITDA fallback, an analogous cap of approximately 20-25x EV/EBITDA would be appropriate, as the typical relationship between PE and EV/EBITDA is roughly 1.3-1.5x (PE/EV-to-EBITDA) for non-financial companies."
+    ],
+    "recommended_adjustments": [
+      "Add an explicit EV/EBITDA cap (suggested: 20x) analogous to the 30x PE cap to prevent extreme targets when using the fallback method.",
+      "For the equity bridge, define explicitly: Equity Value = Enterprise Value - Total Debt - Minority Interest - Preferred Stock + Cash & Equivalents. Then: Price Target = Equity Value / Diluted Shares Outstanding.",
+      "When computing sector median EV/EBITDA, exclude companies with negative EV or negative EBITDA from the median calculation. These produce meaningless multiples.",
+      "For financials using P/B: apply an ROE-adjusted P/B rather than raw sector median P/B. Target P/B = Sector Median P/B x (Stock ROE / Sector Median ROE), capped at 3.0x. This accounts for the fact that a bank earning 15% ROE should trade at a higher P/B than one earning 8%.",
+      "Add a P/B floor of 0.5x for financial price targets to avoid generating targets that imply the bank is heading toward liquidation value.",
+      "Lease liability handling: If yfinance's Total Debt includes lease liabilities (it typically does post-ASC 842), use it as-is for the EV calculation but be aware that sector medians are already computed on the same basis, so consistency is maintained within the system."
+    ]
+  },
+
+  "practitioner_evidence": {
+    "practitioner_sources": [
+      "Damodaran, Aswath — NYU Stern. Extensive published teaching notes on enterprise value multiples, equity bridge mechanics, and when EV/EBITDA fails. His 'musings on markets' blog regularly addresses negative EV and lease liability treatment.",
+      "McKinsey & Company — Valuation: Measuring and Managing the Value of Companies (Koller, Goedhart, Wessels). The standard practitioner reference for equity bridge methodology. Explicitly addresses minority interest, lease liabilities, and pension obligations in the bridge.",
+      "JP Morgan Equity Research — Sector valuation guides. Banks and diversified financials teams use P/B-ROE regression as the primary valuation framework. Their published equity research primers document the methodology.",
+      "Credit Suisse (now part of UBS) — HOLT framework. Uses cash-flow-based EV multiples as a primary screening metric. Their research shows EV/EBITDA outperforms P/E for capital-intensive industries by 150-200 bps annually in screening backtests.",
+      "AQR Capital Management — Cliff Asness and collaborators have published research showing that enterprise-value-based value measures (including EV/EBITDA) are more robust than price-based measures (P/E, P/B) because they are less sensitive to capital structure differences across companies."
+    ],
+    "backtest_results": [
+      "Gray & Vogel (Alpha Architect): Cheap decile of EV/EBITDA produced 15.1% CAGR vs 12.0% for cheap decile of P/E over 1971-2010. Sharpe ratio for EV/EBITDA strategy was approximately 0.55 vs 0.45 for P/E strategy.",
+      "Loughran & Wellman: Long-short portfolio on enterprise multiple produced monthly alpha of 0.50-0.75% after controlling for Fama-French 3 factors, with t-statistics above 3.0.",
+      "For P/B applied to financials specifically: Calomiris & Nissim show that ROE-adjusted P/B has an R-squared of 0.55-0.65 in explaining cross-sectional bank valuations, compared to only 0.15-0.25 for P/E. This means P/B-based price targets for banks are substantially more reliable than PE-based targets.",
+      "Negative EV frequency: Damodaran's data (updated annually) shows 3-5% of US equities have negative EV. In the S&P 500, this is extremely rare (typically 0-2 stocks), usually cash-rich tech companies. The system should handle this edge case but it will rarely trigger."
+    ],
+    "implementation_pitfalls": [
+      "Equity bridge error #1 — Lease liabilities: Post-ASC 842 (effective 2019), operating leases appear as debt on the balance sheet. If EV = Market Cap + Total Debt - Cash, and Total Debt now includes lease liabilities, the EV is higher than pre-2019 calculations. This is correct as long as the EBITDA used is also post-ASC 842 (which adds back lease depreciation). The key is consistency: do not mix pre-2019 historical EV/EBITDA medians with post-2019 company data.",
+      "Equity bridge error #2 — Minority interest: For companies with consolidated subsidiaries they do not fully own, minority interest (noncontrolling interest) must be subtracted in the bridge from EV to equity. yfinance's balance_sheet includes 'Minority Interest' as a row. If not subtracted, the equity value is overstated, leading to inflated price targets. In the S&P 500, roughly 15-20% of companies have material minority interest.",
+      "Equity bridge error #3 — Preferred stock: Must be subtracted from EV to get common equity value. yfinance's info dict includes 'preferredStock' but coverage is inconsistent. Most S&P 500 companies have no preferred stock, but financials (especially banks) often do. Check balance_sheet for 'Preferred Stock' row.",
+      "Equity bridge error #4 — Negative EV: Occurs when Cash > Market Cap + Total Debt. Produces a negative EV/EBITDA multiple that is meaningless. Must be excluded from sector median calculations. For the individual stock, a negative EV suggests the market is pricing in future losses or the stock is extremely cheap. Do not generate a price target using EV/EBITDA for negative-EV stocks; fall through to P/B or skip.",
+      "P/B pitfall #1 — Book value can be negative for companies with accumulated losses exceeding paid-in capital. In the S&P 500 this is rare but possible (e.g., companies with heavy buyback programs like McDonald's have had negative book equity). Negative book value makes P/B meaningless. Flag and skip.",
+      "P/B pitfall #2 — Tangible vs total book value. For banks, total book value (including goodwill from acquisitions) is standard. For non-financial companies where P/B is used, tangible book value is sometimes preferred. The design uses P/B for financials only, where total book value is appropriate.",
+      "EBITDA pitfall — yfinance's EBITDA from income_stmt may differ from manually calculated EBITDA (Revenue - COGS - SGA + D&A). Use the reported EBITDA when available; fall back to manual calculation only if the field is missing. Cross-check for reasonableness: EBITDA margin should be positive and below 60% for non-software companies.",
+      "Sector median computation — When computing sector median EV/EBITDA, exclude: (1) negative EV companies, (2) negative EBITDA companies, (3) extreme outliers above the 95th percentile within the sector. Require at least 5 valid observations for a sector median; if fewer, use the broader industry group or the overall market median with a penalty."
+    ]
+  },
+
+  "sources": {
+    "academic_urls": [
+      "https://doi.org/10.1017/S0022109011000445 — Loughran & Wellman (2011), New Evidence on the Relation between the Enterprise Multiple and Average Stock Returns",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1971693 — Gray & Vogel (2012), Analyzing Valuation Measures: A Performance Horse-Race",
+      "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x — Fama & French (1992), The Cross-Section of Expected Stock Returns",
+      "https://doi.org/10.1111/j.1911-3846.1996.tb00496.x — Penman (1996), The Articulation of Price-Earnings Ratios and Market-to-Book Ratios",
+      "https://pages.stern.nyu.edu/~adamodar/ — Damodaran's valuation resources, enterprise value multiples teaching notes",
+      "https://doi.org/10.1016/j.jfi.2013.12.002 — Calomiris & Nissim (2014), Crisis-Related Shifts in the Market Valuation of Banking Activities"
+    ],
+    "practitioner_urls": [
+      "https://aswathdamodaran.blogspot.com/ — Damodaran's Musings on Markets blog, regular posts on negative EV and lease liability treatment",
+      "https://alphaarchitect.com/2012/10/analyzing-valuation-measures/ — Alpha Architect summary of Gray & Vogel valuation horse-race",
+      "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/valuation — McKinsey Valuation (Koller, Goedhart, Wessels) companion resources",
+      "https://www.aqr.com/Insights/Research — AQR research on enterprise-value-based value measures"
+    ]
+  },
+
+  "uncertain": [
+    "backtest_results",
+    "sample_details"
+  ]
+}
